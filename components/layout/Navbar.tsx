@@ -65,36 +65,18 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="text-white text-xs py-1.5 px-4 flex items-center justify-between" style={{ background: '#21150C' }}>
-        <div className="flex items-center gap-4">
-          <a href={`tel:${brand.phone}`} className="hover:text-amber-300 transition-colors" style={{ color: '#E5C168' }}>{brand.phone}</a>
+      <div className="text-white text-[11px] sm:text-xs py-1.5 px-3 sm:px-4 flex items-center justify-between gap-2" style={{ background: '#21150C' }}>
+        <div className="flex items-center gap-3 min-w-0">
+          <a href={`tel:${brand.phone}`} className="hover:text-amber-300 transition-colors whitespace-nowrap truncate" style={{ color: '#E5C168' }}>{brand.phone}</a>
           <span className="hidden sm:block text-xs font-accent" style={{ color: '#C99B2E' }}>IVAF Certified • New Delhi Recognized</span>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-1.5">
-            <span className="text-stone-400 text-xs">{t('nav.lang')}:</span>
-            {(['en', 'hi'] as const).map(l => (
-              <button key={l} onClick={() => setLang(l)} className="px-2 py-0.5 rounded text-xs font-medium transition-colors" style={lang === l ? { background: '#C99B2E', color: '#21150C' } : { color: '#C2B6A6' }}>
-                {l === 'en' ? 'EN' : 'हि'}
-              </button>
-            ))}
-          </div>
-          <span className="h-3.5 w-px bg-amber-200/25" aria-hidden="true" />
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium transition-all hover:opacity-90"
-            style={
-              isDark
-                ? { background: '#E2B956', color: '#21150C' }
-                : { background: 'rgba(201,155,46,0.18)', color: '#E5C168', border: '1px solid rgba(201,155,46,0.38)' }
-            }
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to night mode'}
-            data-testid="topbar-theme-toggle-btn"
-          >
-            {isDark ? <Sun size={12} /> : <Moon size={12} />}
-            <span>{isDark ? 'Light' : 'Night'}</span>
-          </button>
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <span className="text-stone-400 text-[11px] sm:text-xs hidden xs:inline">{t('nav.lang')}:</span>
+          {(['en', 'hi'] as const).map(l => (
+            <button key={l} onClick={() => setLang(l)} className="px-2 py-0.5 rounded text-[11px] sm:text-xs font-medium transition-colors" style={lang === l ? { background: '#C99B2E', color: '#21150C' } : { color: '#C2B6A6' }}>
+              {l === 'en' ? 'EN' : 'हि'}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -113,10 +95,10 @@ export default function Navbar() {
             : 'none',
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16 gap-3">
-            <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-              <div className="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 transition-transform group-hover:scale-105" style={{ border: `2px solid ${isDark ? 'rgba(226,185,86,0.5)' : 'rgba(212,160,23,0.35)'}`, boxShadow: '0 0 12px rgba(212,160,23,0.15)' }}>
+        <div className="max-w-7xl mx-auto px-3 sm:px-6">
+          <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-3">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden flex-shrink-0 transition-transform group-hover:scale-105" style={{ border: `2px solid ${isDark ? 'rgba(226,185,86,0.5)' : 'rgba(212,160,23,0.35)'}`, boxShadow: '0 0 12px rgba(212,160,23,0.15)' }}>
                 <img src="/logo.jpg" alt="Vastu Arya" width={44} height={44} decoding="async" className="w-full h-full object-cover" />
               </div>
               <div className="hidden sm:block">
@@ -133,11 +115,11 @@ export default function Navbar() {
               ))}
             </div>
 
-            <div className="flex items-center gap-1.5 flex-shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all hover:scale-[1.03]"
+                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all hover:scale-[1.03]"
                 style={
                   isDark
                     ? { background: 'rgba(226,185,86,0.18)', color: '#F2D37A', border: '1px solid rgba(226,185,86,0.45)' }
@@ -197,7 +179,7 @@ export default function Navbar() {
                   style={{ color: isDark ? '#F6EEE1' : '#573E2B', border: `1px solid ${isDark ? 'rgba(226,185,86,0.4)' : 'rgba(212,160,23,0.35)'}` }}
                 >
                   <User size={14} />
-                  <span className="hidden xs:inline sm:inline">{t('nav.login')}</span>
+                  <span className="hidden sm:inline">{t('nav.login')}</span>
                 </Link>
               )}
               <button onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setSearchOpen(false); }} className="xl:hidden p-2 rounded-lg hover:bg-orange-50 transition-colors" aria-label="Menu">

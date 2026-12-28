@@ -103,49 +103,49 @@ function ProductCardInner({ product }: Props) {
           </div>
         </Link>
 
-        <div className="p-4">
+        <div className="p-2.5 sm:p-4">
           <Link href={`/vastu-store/product/${product.slug}`}>
-            <h3 className="font-semibold text-text-dark text-sm mb-1 line-clamp-2 hover:text-primary transition-colors">
+            <h3 className="font-semibold text-text-dark text-xs sm:text-sm mb-1 line-clamp-2 hover:text-primary transition-colors">
               {name}
             </h3>
           </Link>
 
-          <div className="flex items-center gap-1 mb-2">
+          <div className="flex items-center gap-1 mb-1.5 sm:mb-2 flex-wrap">
             <Star size={11} className="text-yellow-400 fill-yellow-400" />
-            <span className="text-xs text-gray-500">
+            <span className="text-[11px] sm:text-xs text-gray-500">
               {product.rating > 0 ? product.rating.toFixed(1) : '4.8'} ({product.reviewCount || 120})
             </span>
             {(product.totalSold ?? 0) > 0 && (
-              <span className="ml-auto text-xs text-green-600 font-medium">{product.totalSold}+ sold</span>
+              <span className="ml-auto text-[10px] sm:text-xs text-green-600 font-medium">{product.totalSold}+ sold</span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 mb-3">
-            <span className="font-bold text-primary text-lg">{formatPrice(product.offerPrice)}</span>
+          <div className="flex items-center gap-1.5 mb-2.5 sm:mb-3">
+            <span className="font-bold text-primary text-base sm:text-lg">{formatPrice(product.offerPrice)}</span>
             {product.price > product.offerPrice && (
-              <span className="text-xs text-gray-400 line-through">{formatPrice(product.price)}</span>
+              <span className="text-[11px] sm:text-xs text-gray-400 line-through">{formatPrice(product.price)}</span>
             )}
           </div>
 
           {/* Primary row: Buy Now + Add to Cart */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
             <button
               onClick={handleBuyNow}
               disabled={!inStock}
-              className="flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center gap-1 sm:gap-1.5 bg-primary hover:bg-primary-dark text-white py-2 sm:py-2.5 px-1.5 rounded-xl text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Zap size={14} />
-              {lang === 'en' ? 'Buy Now' : 'अभी खरीदें'}
+              <Zap size={12} className="sm:w-[14px] sm:h-[14px] flex-shrink-0" />
+              {lang === 'en' ? 'Buy Now' : 'खरीदें'}
             </button>
             <button
               onClick={() => inStock && addItem(product)}
               disabled={!inStock}
-              className="flex items-center justify-center gap-1.5 bg-primary/10 hover:bg-primary/20 text-primary py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center gap-1 sm:gap-1.5 bg-primary/10 hover:bg-primary/20 text-primary py-2 sm:py-2.5 px-1.5 rounded-xl text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <ShoppingCart size={14} />
+              <ShoppingCart size={12} className="sm:w-[14px] sm:h-[14px] flex-shrink-0" />
               {inStock
                 ? (lang === 'en' ? 'Add' : 'जोड़ें')
-                : (lang === 'en' ? 'Out of Stock' : 'स्टॉक नहीं')}
+                : (lang === 'en' ? 'Sold Out' : 'स्टॉक नहीं')}
             </button>
           </div>
         </div>

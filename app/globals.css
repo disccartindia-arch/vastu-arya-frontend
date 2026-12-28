@@ -59,6 +59,7 @@ body {
 
 .price-cut { text-decoration: line-through; color: #8B6344; }
 .whatsapp-btn { position: fixed; bottom: 80px; right: 20px; z-index: 999; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer; transition: transform 0.2s; }
+@media (max-width: 639px) { .whatsapp-btn { bottom: 70px; right: 12px; width: 48px; height: 48px; } }
 .whatsapp-btn:hover { transform: scale(1.1); }
 .admin-sidebar { min-height: 100vh; background: #21150C; }
 @keyframes astro-spin { to { transform: rotate(360deg); } }

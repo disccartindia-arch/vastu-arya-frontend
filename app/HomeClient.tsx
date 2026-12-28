@@ -181,7 +181,7 @@ export default function HomePage() {
       <VastuAIGuide />
       <SitePopup />
       <button onClick={() => setShowAppointmentPopup(true)}
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 sm:hidden z-40 px-6 py-3 rounded-full font-bold text-sm text-white animate-pulse-orange"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 sm:hidden z-40 px-6 py-3 rounded-full font-bold text-sm text-white whitespace-nowrap animate-pulse-orange"
         style={{ background: 'linear-gradient(135deg, #C4511D, #A63F12)', boxShadow: '0 4px 18px rgba(196,81,29,0.45)' }}>
         {t('nav.bookNow')}
       </button>

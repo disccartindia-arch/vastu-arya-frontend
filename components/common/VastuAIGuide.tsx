@@ -37,23 +37,21 @@ export default function VastuAIGuide() {
         onClick={() => setOpen(true)}
         title="Ask Vastu AI"
         data-testid="ask-ai-fab"
+        className="fixed bottom-[128px] sm:bottom-[148px] right-3 sm:right-5 z-[998] h-11 sm:h-12 px-3 sm:px-4 flex items-center gap-1.5 sm:gap-2 rounded-full text-white font-bold text-xs sm:text-sm cursor-pointer transition-transform hover:scale-105"
         style={{
-          position: 'fixed', bottom: '148px', right: '20px', zIndex: 998,
           background: 'linear-gradient(135deg,#C4511D,#A63F12)',
-          boxShadow: '0 6px 20px rgba(196,81,29,0.38)', border: '1px solid rgba(229,193,104,0.35)',
-          borderRadius: '999px', height: '48px', padding: '0 16px 0 12px',
-          display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer',
-          color: '#fff', fontWeight: 700, fontSize: '14px',
+          boxShadow: '0 6px 20px rgba(196,81,29,0.38)',
+          border: '1px solid rgba(229,193,104,0.35)',
         }}
       >
-        <Sparkles size={17} /><span>Ask AI</span>
+        <Sparkles size={16} /><span>Ask AI</span>
       </button>
 
       {open && <div onClick={() => setOpen(false)} className="fixed inset-0 z-[1000] bg-black/50" />}
 
       <div
-        className="fixed bottom-0 right-0 z-[1001] w-full sm:max-w-md max-h-[92vh] bg-white rounded-t-3xl sm:rounded-3xl sm:m-4 flex flex-col shadow-2xl border border-orange-100"
-        style={{ transform: open ? 'translateY(0)' : 'translateY(100%)', transition: 'transform 0.3s cubic-bezier(0.32,0.72,0,1)' }}
+        className={`fixed bottom-0 right-0 z-[1001] w-full sm:max-w-md max-h-[85dvh] sm:max-h-[92vh] bg-white rounded-t-3xl sm:rounded-3xl sm:m-4 flex flex-col shadow-2xl border border-orange-100 ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        style={{ transform: open ? 'translateY(0)' : 'translateY(105%)', transition: 'transform 0.3s cubic-bezier(0.32,0.72,0,1)' }}
         data-testid="ask-ai-sheet"
         role="dialog"
         aria-hidden={!open}

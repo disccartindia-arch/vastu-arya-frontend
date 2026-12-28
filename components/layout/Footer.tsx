@@ -20,7 +20,7 @@ export default function Footer() {
 
   return (
     <footer style={{ background: '#21150C', color: '#C2B6A6' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
             <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0" style={{ border: '2px solid rgba(201,155,46,0.4)' }}>
@@ -65,7 +65,7 @@ export default function Footer() {
       </div>
 
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-20 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <p className="text-xs text-gray-600">{t('footer.copyright')}</p>
           <div className="flex gap-4">
             <Link href="/privacy" className="text-xs text-gray-600 hover:text-yellow-400 transition-colors">{t('footer.privacy')}</Link>

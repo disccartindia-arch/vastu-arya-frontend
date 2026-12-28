@@ -114,18 +114,18 @@ export default function HeroSection({ onBookClick, settings, heroBgTheme: propTh
         style={{ opacity: isLight ? 0.55 : 0.16 }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left column: copy, CTAs, stats */}
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-5"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium mb-4 sm:mb-5"
               style={{ background: 'rgba(201,155,46,0.12)', border: '1px solid rgba(201,155,46,0.3)', color: isLight ? '#8A5A12' : '#E5C168' }}
             >
-              <Star size={14} fill="currentColor" />
+              <Star size={14} fill="currentColor" className="flex-shrink-0" />
               <span>IVAF Certified • New Delhi Recognized • 15+ Years</span>
             </motion.div>
 
@@ -133,7 +133,7 @@ export default function HeroSection({ onBookClick, settings, heroBgTheme: propTh
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] mb-1.5"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.14] sm:leading-[1.12] mb-1.5"
               style={{ color: textTitle }}
             >
               {title1}
@@ -143,7 +143,7 @@ export default function HeroSection({ onBookClick, settings, heroBgTheme: propTh
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.16 }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] mb-5 gradient-text"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.14] sm:leading-[1.12] mb-4 sm:mb-5 gradient-text"
               >
                 {title2}
               </motion.h1>
@@ -220,7 +220,7 @@ export default function HeroSection({ onBookClick, settings, heroBgTheme: propTh
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.42 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"
             >
               {stats.map((stat, i) => (
                 <div
@@ -249,7 +249,7 @@ export default function HeroSection({ onBookClick, settings, heroBgTheme: propTh
             transition={{ duration: 0.7, delay: 0.2 }}
             className="lg:col-span-5 flex items-center justify-center relative"
           >
-            <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px] flex items-center justify-center">
+            <div className="relative w-56 h-56 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] flex items-center justify-center">
               {/* Soft warm halo */}
               <div
                 aria-hidden="true"
