@@ -1,20 +1,22 @@
 'use client';
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import HeroSection from '../components/home/HeroSection';
 import FeaturedServices from '../components/home/FeaturedServices';
 import TestimonialsSection from '../components/home/TestimonialsSection';
-import AppointmentPopup from '../components/common/AppointmentPopup';
-import CartDrawer from '../components/common/CartDrawer';
 import WhatsAppButton from '../components/common/WhatsAppButton';
-import VastuAIGuide from '../components/common/VastuAIGuide';
 import HomepageSlider from '../components/home/HomepageSlider';
-import SitePopup from '../components/common/SitePopup';
 import ProductCard from '../components/store/ProductCard';
 import { useUIStore } from '../store/uiStore';
 import { useTranslation } from '../lib/i18n';
-import { servicesAPI, productsAPI, contentAPI, configAPI, homepageSettingsAPI } from '../lib/api';
+import { servicesAPI, productsAPI, configAPI, homepageSettingsAPI } from '../lib/api';
+
+const AppointmentPopup = dynamic(() => import('../components/common/AppointmentPopup'), { ssr: false });
+const CartDrawer       = dynamic(() => import('../components/common/CartDrawer'),       { ssr: false });
+const VastuAIGuide     = dynamic(() => import('../components/common/VastuAIGuide'),     { ssr: false });
+const SitePopup        = dynamic(() => import('../components/common/SitePopup'),        { ssr: false });
 import { Service, Product } from '../types';
 import { HeroSettings } from '../components/home/HeroSection';
 import { motion } from 'framer-motion';
@@ -90,8 +92,9 @@ export default function HomePage() {
         <FeaturedServices services={services} onBookAppointment={() => setShowAppointmentPopup(true)} servicesButtonText={heroSettings?.servicesButtonText || 'View All 25+ Services'} />
 
         {/* Stats banner */}
-        <section className="py-16 bg-saffron-gradient">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <section className="py-12 bg-saffron-gradient relative overflow-hidden">
+          <div className="absolute inset-0 mandala-bg opacity-25 pointer-events-none" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center text-white">
               {(heroSettings?.stats?.length ? heroSettings.stats.sort((a, b) => a.order - b.order) : tArr('home.hero.stats')).map((s: any, i: number) => (
                 <motion.div key={i} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
@@ -108,9 +111,9 @@ export default function HomePage() {
 
         {/* Featured Products — only with valid images */}
         {products.length > 0 && (
-          <section className="py-20 bg-cream">
+          <section className="py-14 bg-transparent">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <motion.div {...fadeUp} className="text-center mb-12">
+              <motion.div {...fadeUp} className="text-center mb-10">
                 <span className="font-accent text-xs tracking-widest uppercase" style={{ color: '#D4A017' }}>{t('home.store.badge')}</span>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-dark mt-2 mb-3">{t('home.store.title')}</h2>
               </motion.div>
@@ -118,7 +121,7 @@ export default function HomePage() {
                 {products.map((p, i) => (<motion.div key={p._id} {...fadeUp} transition={{ delay: i * 0.05 }}><ProductCard product={p} /></motion.div>))}
               </div>
               <div className="text-center mt-10">
-                <Link href="/vastu-store" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold transition-all text-white shadow-orange" style={{ background: 'linear-gradient(135deg, #FF6B00, #FF8C33)' }}>
+                <Link href="/vastu-store" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold transition-all text-white shadow-orange" style={{ background: 'linear-gradient(135deg, #C4511D, #A63F12)' }}>
                   {t('home.store.viewStore')} <ArrowRight size={18} />
                 </Link>
               </div>
@@ -129,9 +132,9 @@ export default function HomePage() {
         <TestimonialsSection />
 
         {/* Why Vastu Arya */}
-        <section className="py-20 bg-white">
+        <section className="py-14 bg-white/75 backdrop-blur-[2px]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <motion.div {...fadeUp} className="text-center mb-12">
+            <motion.div {...fadeUp} className="text-center mb-10">
               <span className="font-accent text-xs tracking-widest uppercase" style={{ color: '#D4A017' }}>{t('home.why.badge')}</span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-dark mt-2">{t('home.why.title')}</h2>
             </motion.div>
@@ -153,18 +156,18 @@ export default function HomePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 bg-dark-gradient relative overflow-hidden">
+        <section className="py-14 bg-dark-gradient relative overflow-hidden">
           <div className="absolute inset-0 mandala-bg opacity-20" />
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
               <div className="w-20 h-20 rounded-full overflow-hidden border-2 mx-auto mb-6" style={{ borderColor: 'rgba(212,160,23,0.4)' }}>
-                <img src="/logo.jpg" alt="Vastu Arya" className="w-full h-full object-cover" />
+                <img src="/logo.jpg" alt="Vastu Arya" width={80} height={80} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">{t('home.cta.title')}</h2>
               <p className="text-gray-300 text-lg mb-8">{t('home.cta.subtitle')}</p>
               <button onClick={() => setShowAppointmentPopup(true)}
                 className="inline-flex items-center gap-2 px-10 py-4 rounded-2xl font-bold text-lg transition-all text-white animate-pulse-orange"
-                style={{ background: 'linear-gradient(135deg, #FF6B00, #FF8C33)', boxShadow: '0 8px 30px rgba(255,107,0,0.5)' }}>
+                style={{ background: 'linear-gradient(135deg, #C4511D, #A63F12)', boxShadow: '0 8px 28px rgba(196,81,29,0.4)' }}>
                 {t('home.cta.button')}<ArrowRight size={20} />
               </button>
             </motion.div>
@@ -179,7 +182,7 @@ export default function HomePage() {
       <SitePopup />
       <button onClick={() => setShowAppointmentPopup(true)}
         className="fixed bottom-4 left-1/2 -translate-x-1/2 sm:hidden z-40 px-6 py-3 rounded-full font-bold text-sm text-white animate-pulse-orange"
-        style={{ background: 'linear-gradient(135deg, #FF6B00, #FF8C33)', boxShadow: '0 4px 20px rgba(255,107,0,0.5)' }}>
+        style={{ background: 'linear-gradient(135deg, #C4511D, #A63F12)', boxShadow: '0 4px 18px rgba(196,81,29,0.45)' }}>
         {t('nav.bookNow')}
       </button>
     </>

@@ -11,38 +11,72 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '../../store/authStore';
+import { useUIStore } from '../../store/uiStore';
 import {
   LayoutDashboard, Package, ShoppingBag, Calendar, BookOpen, Users,
   Settings, ImageIcon, MessageSquare, LogOut, Menu, X, Layers,
   ChevronRight, Globe, Sparkles, Rss, Wand2, QrCode, UserPlus, UserSearch,
+  CreditCard, Search, Sun, Moon,
 } from 'lucide-react';
 
-const navItems = [
-  { href: '/admin',                    label: 'Dashboard',         icon: LayoutDashboard },
-  { href: '/admin/website-editor',     label: 'Website Editor',    icon: Globe,         badge: 'NEW' },
-  { href: '/admin/about',              label: 'About Page',        icon: Users,         badge: 'NEW' },
-  { href: '/admin/ai-settings',        label: 'AI Vastu Settings', icon: Sparkles,      badge: 'NEW' },
-  { href: '/admin/leads',              label: 'Booking Leads',     icon: UserPlus,      badge: 'NEW' },
-  { href: '/admin/upi-verifications',  label: 'UPI Payments',      icon: QrCode,        badge: 'NEW' },
-  { href: '/admin/customers',          label: 'Customer Lookup',   icon: UserSearch,    badge: 'NEW' },
-  { href: '/admin/services',           label: 'Services',          icon: Layers },
-  { href: '/admin/products',           label: 'Products',          icon: Package },
-  { href: '/admin/product-generator',  label: 'AI Product Gen',    icon: Wand2 },
-  { href: '/admin/orders',             label: 'Orders',            icon: ShoppingBag },
-  { href: '/admin/bookings',           label: 'Bookings',          icon: Calendar },
-  { href: '/admin/blogs',              label: 'Blogs',             icon: BookOpen },
-  { href: '/admin/users',              label: 'Users',             icon: Users },
-  { href: '/admin/social-posts',       label: 'Vastu Feed',        icon: Rss,           badge: 'NEW' },
-  { href: '/admin/slider',             label: 'Slider',            icon: ImageIcon },
-  { href: '/admin/popups',             label: 'Popups',            icon: MessageSquare },
-  { href: '/admin/settings',           label: 'Settings',          icon: Settings },
+type NavItem = { href: string; label: string; icon: any; badge?: string };
+type NavGroup = { title: string; items: NavItem[] };
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: 'Overview',
+    items: [
+      { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+    ],
+  },
+  {
+    title: 'Website & Content',
+    items: [
+      { href: '/admin/website-editor', label: 'Website Editor', icon: Globe },
+      { href: '/admin/about',          label: 'About Page',     icon: Users },
+      { href: '/admin/slider',         label: 'Slider',         icon: ImageIcon },
+      { href: '/admin/popups',         label: 'Popups',         icon: MessageSquare },
+      { href: '/admin/blogs',          label: 'Blogs',          icon: BookOpen },
+      { href: '/admin/social-posts',   label: 'Vastu Feed',     icon: Rss },
+    ],
+  },
+  {
+    title: 'Store & Services',
+    items: [
+      { href: '/admin/services',          label: 'Services',       icon: Layers },
+      { href: '/admin/products',          label: 'Products',       icon: Package },
+      { href: '/admin/product-generator', label: 'AI Product Gen', icon: Wand2 },
+      { href: '/admin/orders',            label: 'Orders',         icon: ShoppingBag },
+      { href: '/admin/bookings',          label: 'Bookings',       icon: Calendar },
+    ],
+  },
+  {
+    title: 'Customers & Payments',
+    items: [
+      { href: '/admin/leads',             label: 'Booking Leads',    icon: UserPlus },
+      { href: '/admin/upi-verifications', label: 'UPI Payments',     icon: QrCode },
+      { href: '/admin/payment-settings',  label: 'Payment Settings', icon: CreditCard, badge: 'NEW' },
+      { href: '/admin/customers',         label: 'Customer Lookup',  icon: UserSearch },
+      { href: '/admin/users',             label: 'Users',            icon: Users },
+    ],
+  },
+  {
+    title: 'AI & System',
+    items: [
+      { href: '/admin/ai-settings', label: 'AI Vastu Settings', icon: Sparkles },
+      { href: '/admin/settings',    label: 'Site Settings',     icon: Settings },
+    ],
+  },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router    = useRouter();
   const pathname  = usePathname();
   const { user, isAdmin } = useAuthStore();
+  const { theme, toggleTheme } = useUIStore();
+  const isDark = theme === 'dark';
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [navSearch, setNavSearch] = useState('');
 
   // Wait for Zustand persist to rehydrate before enforcing the guard —
   // otherwise a hard-refresh on any /admin/* URL redirects to /admin/login
@@ -74,19 +108,54 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div><p className="font-display font-bold text-white text-sm">Vastu Arya</p><p className="text-xs" style={{ color: '#D4A017' }}>ADMIN V2.0</p></div>
           <button onClick={() => setSidebarOpen(false)} className="ml-auto xl:hidden text-gray-400 hover:text-white"><X size={18} /></button>
         </div>
-        <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-0.5">
-          {navItems.map(item => {
-            const Icon   = item.icon;
-            const active = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
+        <div className="px-3 pt-3 pb-1">
+          <div className="relative">
+            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+            <input
+              type="text"
+              value={navSearch}
+              onChange={(e) => setNavSearch(e.target.value)}
+              placeholder="Find setting or page…"
+              aria-label="Search admin menu"
+              className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-white/5 text-white placeholder-gray-500 border border-white/10 focus:outline-none focus:border-amber-400/50"
+            />
+            {navSearch && (
+              <button
+                type="button"
+                onClick={() => setNavSearch('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+              >
+                <X size={12} />
+              </button>
+            )}
+          </div>
+        </div>
+        <nav className="flex-1 overflow-y-auto py-2 px-3 space-y-4">
+          {NAV_GROUPS.map(group => {
+            const q = navSearch.trim().toLowerCase();
+            const items = q ? group.items.filter(i => i.label.toLowerCase().includes(q) || group.title.toLowerCase().includes(q)) : group.items;
+            if (!items.length) return null;
             return (
-              <Link key={item.href} href={item.href} onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${active ? 'text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
-                style={active ? { background: 'rgba(255,107,0,0.18)', color: '#FF8C33' } : {}}>
-                <Icon size={16} className="flex-shrink-0" />
-                <span className="flex-1">{item.label}</span>
-                {item.badge && <span className="text-xs px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'rgba(212,160,23,0.25)', color: '#D4A017', fontSize: '9px' }}>{item.badge}</span>}
-                {active && <ChevronRight size={14} className="flex-shrink-0" style={{ color: '#FF8C33' }} />}
-              </Link>
+              <div key={group.title}>
+                <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-amber-200/45">{group.title}</p>
+                <div className="space-y-0.5">
+                  {items.map(item => {
+                    const Icon   = item.icon;
+                    const active = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
+                    return (
+                      <Link key={item.href} href={item.href} onClick={() => setSidebarOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all ${active ? 'text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                        style={active ? { background: 'rgba(255,107,0,0.18)', color: '#FF8C33' } : {}}>
+                        <Icon size={15} className="flex-shrink-0" />
+                        <span className="flex-1 truncate">{item.label}</span>
+                        {item.badge && <span className="text-xs px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'rgba(212,160,23,0.25)', color: '#D4A017', fontSize: '9px' }}>{item.badge}</span>}
+                        {active && <ChevronRight size={14} className="flex-shrink-0" style={{ color: '#FF8C33' }} />}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </nav>
@@ -116,6 +185,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <button onClick={() => setSidebarOpen(true)} className="xl:hidden p-2 rounded-lg hover:bg-orange-50"><Menu size={20} style={{ color: '#5C3D1E' }} /></button>
           <span className="font-semibold text-gray-700 text-sm">Admin Panel</span>
           <div className="ml-auto flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              data-testid="admin-theme-toggle-btn"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all"
+              style={
+                isDark
+                  ? { background: 'rgba(226,185,86,0.18)', color: '#F2D37A', border: '1px solid rgba(226,185,86,0.4)' }
+                  : { background: 'rgba(201,155,46,0.12)', color: '#573E2B', border: '1px solid rgba(201,155,46,0.32)' }
+              }
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to night mode'}
+            >
+              {isDark ? <Sun size={14} /> : <Moon size={14} style={{ color: '#C4511D' }} />}
+              <span className="hidden sm:inline">{isDark ? 'Light' : 'Night'}</span>
+            </button>
             <span className="text-xs font-medium hidden sm:block" style={{ color: '#D4A017' }}>✦ Vastu Arya v2.0</span>
             <Link href="/" target="_blank" className="text-xs text-primary hover:underline font-medium">View Site →</Link>
           </div>

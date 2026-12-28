@@ -24,7 +24,7 @@ export default function TestimonialsSection() {
   const { lang } = useUIStore();
   const [items, setItems] = useState<TestimonialItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [subtitle, setSubtitle] = useState('73,000+ happy clients across India');
+  const [subtitle, setSubtitle] = useState('84,000+ happy clients across India');
   const [title, setTitle] = useState('What Our Clients Say');
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function TestimonialsSection() {
   }, []);
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-14 bg-white/75 backdrop-blur-[2px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -59,7 +59,7 @@ export default function TestimonialsSection() {
             {lang === 'en' ? title : 'हमारे ग्राहक क्या कहते हैं'}
           </h2>
           <p className="text-text-light">
-            {lang === 'en' ? subtitle : 'पूरे भारत में 73,000+ खुश ग्राहक'}
+            {lang === 'en' ? subtitle : 'पूरे भारत में 84,000+ खुश ग्राहक'}
           </p>
         </motion.div>
 

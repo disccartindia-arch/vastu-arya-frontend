@@ -3,22 +3,37 @@ import { useEffect, useState } from 'react';
 import { adminAPI, aiStatusAPI } from '../../lib/api';
 import { formatPrice } from '../../lib/utils';
 import Link from 'next/link';
-import { TrendingUp, Users, ShoppingBag, Calendar, Layers, Package, Globe, Sparkles, Rss, ImageIcon, MessageSquare, Settings, BookOpen, Wand2, AlertTriangle, CheckCircle, ArrowRight, Database, RefreshCw } from 'lucide-react';
+import { TrendingUp, Users, ShoppingBag, Calendar, Layers, Package, Globe, Sparkles, Rss, ImageIcon, MessageSquare, Settings, BookOpen, Wand2, AlertTriangle, CheckCircle, ArrowRight, CreditCard, QrCode, UserPlus, UserSearch } from 'lucide-react';
 
-const QUICK_ACTIONS = [
-  { href: '/admin/website-editor', icon: Globe, label: 'Website Editor', desc: 'Edit homepage content', color: 'bg-blue-50 text-blue-600 border-blue-100', badge: 'HOT' },
-  { href: '/admin/about', icon: Users, label: 'About Page', desc: 'Edit doctor profile & bio', color: 'bg-orange-50 text-primary border-orange-100', badge: 'NEW' },
-  { href: '/admin/services', icon: Layers, label: 'Services', desc: 'Manage consultations', color: 'bg-amber-50 text-amber-600 border-amber-100' },
-  { href: '/admin/products', icon: Package, label: 'Products', desc: 'Manage store items', color: 'bg-yellow-50 text-yellow-600 border-yellow-100' },
-  { href: '/admin/blogs', icon: BookOpen, label: 'Blogs', desc: 'Write & publish posts', color: 'bg-green-50 text-green-600 border-green-100' },
-  { href: '/admin/bookings', icon: Calendar, label: 'Bookings', desc: 'View appointments', color: 'bg-purple-50 text-purple-600 border-purple-100' },
-  { href: '/admin/orders', icon: ShoppingBag, label: 'Orders', desc: 'Track store orders', color: 'bg-pink-50 text-pink-600 border-pink-100' },
-  { href: '/admin/social-posts', icon: Rss, label: 'Vastu Feed', desc: 'Post updates & tips', color: 'bg-teal-50 text-teal-600 border-teal-100', badge: 'NEW' },
-  { href: '/admin/ai-settings', icon: Sparkles, label: 'AI Settings', desc: 'Configure AI guide', color: 'bg-indigo-50 text-indigo-600 border-indigo-100', badge: 'NEW' },
-  { href: '/admin/product-generator', icon: Wand2, label: 'AI Generator', desc: 'Auto-create products', color: 'bg-violet-50 text-violet-600 border-violet-100' },
-  { href: '/admin/slider', icon: ImageIcon, label: 'Slider', desc: 'Homepage banners', color: 'bg-cyan-50 text-cyan-600 border-cyan-100' },
-  { href: '/admin/popups', icon: MessageSquare, label: 'Popups', desc: 'Manage site popups', color: 'bg-yellow-50 text-yellow-600 border-yellow-100' },
-  { href: '/admin/settings', icon: Settings, label: 'Settings', desc: 'Site configuration', color: 'bg-gray-50 text-gray-600 border-gray-200' },
+type ActionCategory = 'all' | 'website' | 'store' | 'customers' | 'system';
+
+const QUICK_ACTIONS: { href: string; icon: any; label: string; desc: string; color: string; category: Exclude<ActionCategory, 'all'>; badge?: string }[] = [
+  { href: '/admin/website-editor',    icon: Globe,         label: 'Website Editor',    desc: 'Hero, stats, contact & FX',   color: 'bg-blue-50 text-blue-600 border-blue-100',       category: 'website',   badge: 'HOT' },
+  { href: '/admin/about',             icon: Users,         label: 'About Page',        desc: 'Doctor profile, bio & stats', color: 'bg-orange-50 text-primary border-orange-100',    category: 'website' },
+  { href: '/admin/slider',            icon: ImageIcon,     label: 'Slider',            desc: 'Homepage banners',            color: 'bg-cyan-50 text-cyan-600 border-cyan-100',       category: 'website' },
+  { href: '/admin/popups',            icon: MessageSquare, label: 'Popups',            desc: 'Manage site popups',          color: 'bg-yellow-50 text-yellow-600 border-yellow-100', category: 'website' },
+  { href: '/admin/blogs',             icon: BookOpen,      label: 'Blogs',             desc: 'Write & publish posts',       color: 'bg-green-50 text-green-600 border-green-100',    category: 'website' },
+  { href: '/admin/social-posts',      icon: Rss,           label: 'Vastu Feed',        desc: 'Post updates & tips',         color: 'bg-teal-50 text-teal-600 border-teal-100',       category: 'website' },
+  { href: '/admin/services',          icon: Layers,        label: 'Services',          desc: 'Manage consultations',        color: 'bg-amber-50 text-amber-600 border-amber-100',    category: 'store' },
+  { href: '/admin/products',          icon: Package,       label: 'Products',          desc: 'Manage store items',          color: 'bg-yellow-50 text-yellow-600 border-yellow-100', category: 'store' },
+  { href: '/admin/product-generator', icon: Wand2,         label: 'AI Generator',      desc: 'Auto-create products',        color: 'bg-violet-50 text-violet-600 border-violet-100', category: 'store' },
+  { href: '/admin/orders',            icon: ShoppingBag,   label: 'Orders',            desc: 'Track store orders',          color: 'bg-pink-50 text-pink-600 border-pink-100',       category: 'store' },
+  { href: '/admin/bookings',          icon: Calendar,      label: 'Bookings',          desc: 'Schedule & manage calls',     color: 'bg-purple-50 text-purple-600 border-purple-100', category: 'store' },
+  { href: '/admin/payment-settings',  icon: CreditCard,    label: 'Payment Settings',  desc: 'UPI IDs, Razorpay & COD',     color: 'bg-emerald-50 text-emerald-600 border-emerald-100', category: 'customers', badge: 'NEW' },
+  { href: '/admin/upi-verifications', icon: QrCode,        label: 'UPI Payments',      desc: 'Verify manual screenshots',   color: 'bg-amber-50 text-amber-700 border-amber-100',    category: 'customers' },
+  { href: '/admin/leads',             icon: UserPlus,      label: 'Booking Leads',     desc: 'View & follow up leads',      color: 'bg-sky-50 text-sky-600 border-sky-100',          category: 'customers' },
+  { href: '/admin/customers',         icon: UserSearch,    label: 'Customer Lookup',   desc: 'Search full history',         color: 'bg-rose-50 text-rose-600 border-rose-100',       category: 'customers' },
+  { href: '/admin/users',             icon: Users,         label: 'Users',             desc: 'Manage roles & status',       color: 'bg-slate-50 text-slate-600 border-slate-200',    category: 'customers' },
+  { href: '/admin/ai-settings',       icon: Sparkles,      label: 'AI Vastu Settings', desc: 'Prompt, CTA & chips',         color: 'bg-indigo-50 text-indigo-600 border-indigo-100', category: 'system' },
+  { href: '/admin/settings',          icon: Settings,      label: 'Site Settings',     desc: 'SEO, social, SMTP & mode',    color: 'bg-gray-50 text-gray-600 border-gray-200',       category: 'system' },
+];
+
+const ACTION_TABS: { id: ActionCategory; label: string }[] = [
+  { id: 'all',       label: 'All (18)' },
+  { id: 'website',   label: 'Website & Content' },
+  { id: 'store',     label: 'Store & Services' },
+  { id: 'customers', label: 'Customers & Payments' },
+  { id: 'system',    label: 'AI & System' },
 ];
 
 export default function AdminDashboard() {
@@ -27,6 +42,7 @@ export default function AdminDashboard() {
   const [aiStatus, setAiStatus] = useState<any>(null);
   const [aiChecking, setAiChecking] = useState(true);
   const [seeding, setSeeding] = useState(false);
+  const [actionFilter, setActionFilter] = useState<ActionCategory>('all');
 
   useEffect(() => {
     adminAPI.getDashboard().then(r => setData(r.data.data)).catch(console.error).finally(() => setLoading(false));
@@ -153,13 +169,31 @@ export default function AdminDashboard() {
 
       {/* Quick Actions */}
       <div>
-        <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Quick Actions</h2>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">All Admin Controls</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {ACTION_TABS.map(t => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActionFilter(t.id)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                  actionFilter === t.id
+                    ? 'bg-primary text-white shadow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-primary/40 hover:text-primary'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {QUICK_ACTIONS.map((action, i) => {
+          {(actionFilter === 'all' ? QUICK_ACTIONS : QUICK_ACTIONS.filter(a => a.category === actionFilter)).map((action, i) => {
             const Icon = action.icon;
             const borderClass = action.color.split(' ').find((c: string) => c.startsWith('border-')) || 'border-gray-100';
             return (
-              <Link key={i} href={action.href} className={`relative flex items-center gap-3 p-3.5 bg-white rounded-2xl border hover:shadow-md transition-all group ${borderClass}`}>
+              <Link key={action.href} href={action.href} className={`relative flex items-center gap-3 p-3.5 bg-white rounded-2xl border hover:shadow-md transition-all group ${borderClass}`}>
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${action.color.split(' ').slice(0,2).join(' ')}`}><Icon size={18}/></div>
                 <div className="min-w-0"><p className="font-semibold text-gray-800 text-sm leading-tight">{action.label}</p><p className="text-xs text-gray-400 mt-0.5 truncate">{action.desc}</p></div>
                 {action.badge && <span className="absolute top-2 right-2 text-xs px-1.5 py-0.5 rounded-full font-bold" style={{ background:'rgba(255,107,0,0.15)',color:'#FF6B00',fontSize:'9px' }}>{action.badge}</span>}

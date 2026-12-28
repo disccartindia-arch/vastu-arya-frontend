@@ -13,8 +13,8 @@ const DEFAULTS = {
   designation: 'IVAF Certified Vastu Expert',
   hero: { title: 'About Vastu Arya', subtitle: "India's Premier Vastu & Astrology Platform" },
   bio: {
-    en: "Dr. PPS Tomar is one of India's most respected Vastu Shastra experts, holding a prestigious Doctorate degree in Vastu Vadana. Awarded by the International Vedic Astrology Federation (IVAF LLC, USA) and recognized in New Delhi, Dr. PPS Tomar has transformed over 73,000 lives across India and worldwide through authentic Vastu consultations.",
-    hi: 'डॉ. PPS तोमर भारत के सबसे सम्मानित वास्तु शास्त्र विशेषज्ञों में से एक हैं। IVAF (USA) द्वारा प्रमाणित और नई दिल्ली में मान्यता प्राप्त, डॉ. PPS तोमर ने 73,000+ जीवन बदले हैं।',
+    en: "Dr. PPS Tomar is one of India's most respected Vastu Shastra experts, holding a prestigious Doctorate degree in Vastu Vadana. Awarded by the International Vedic Astrology Federation (IVAF LLC, USA) and recognized in New Delhi, Dr. PPS Tomar has transformed over 84,000 lives across India and worldwide through authentic Vastu consultations.",
+    hi: 'डॉ. PPS तोमर भारत के सबसे सम्मानित वास्तु शास्त्र विशेषज्ञों में से एक हैं। IVAF (USA) द्वारा प्रमाणित और नई दिल्ली में मान्यता प्राप्त, डॉ. PPS तोमर ने 84,000+ जीवन बदले हैं।',
   },
   mission: { en: 'To transform lives through authentic Vastu Shastra and make expert guidance accessible to every Indian household.', hi: 'प्रामाणिक वास्तु शास्त्र के माध्यम से जीवन बदलना।' },
   credentials: [
@@ -22,18 +22,18 @@ const DEFAULTS = {
     'Vastu Vadana Doctorate Degree',
     'New Delhi Government Recognition & Award',
     'ALLSO Award Winner',
-    '73,000+ Clients Transformed',
+    '84,000+ Clients Transformed',
     '15+ Years of Expert Practice',
   ],
   stats: [
-    { value: '73,000+', label: 'Happy Clients', labelHi: 'खुश ग्राहक' },
+    { value: '84,000+', label: 'Happy Clients', labelHi: 'खुश ग्राहक' },
     { value: '15+', label: 'Years Experience', labelHi: 'साल का अनुभव' },
     { value: '100+', label: 'Services Offered', labelHi: 'सेवाएं' },
     { value: '50+', label: 'Cities Covered', labelHi: 'शहर' },
   ],
   seo: {
     title: 'About Dr. PPS Tomar - IVAF Certified Vastu Expert | Vastu Arya',
-    description: 'Meet Dr. PPS Tomar - IVAF Certified Vastu Shastra Expert and Astrologer with 20+ years of experience. 73,000+ clients transformed across India.',
+    description: 'Meet Dr. PPS Tomar - IVAF Certified Vastu Shastra Expert and Astrologer with 20+ years of experience. 84,000+ clients transformed across India.',
   },
   cta: { title: 'Ready to Transform Your Life?', buttonText: 'Book Appointment @ ₹11' },
   showMission: true,
@@ -224,7 +224,7 @@ export default function AboutAdminPage() {
           <div className="space-y-3 mb-4">
             {(data.stats || []).map((s: any, i: number) => (
               <div key={i} className="flex items-center gap-2">
-                <input value={s.value} onChange={e => editStat(i, 'value', e.target.value)} className="w-28 px-3 py-2 border border-orange-200 rounded-xl text-sm font-bold text-primary focus:outline-none focus:border-primary" placeholder="73,000+"/>
+                <input value={s.value} onChange={e => editStat(i, 'value', e.target.value)} className="w-28 px-3 py-2 border border-orange-200 rounded-xl text-sm font-bold text-primary focus:outline-none focus:border-primary" placeholder="84,000+"/>
                 <input value={s.label} onChange={e => editStat(i, 'label', e.target.value)} className="flex-1 px-3 py-2 border border-orange-200 rounded-xl text-sm focus:outline-none focus:border-primary" placeholder="Happy Clients"/>
                 <input value={s.labelHi || ''} onChange={e => editStat(i, 'labelHi', e.target.value)} className="flex-1 px-3 py-2 border border-orange-200 rounded-xl text-sm focus:outline-none focus:border-primary" placeholder="खुश ग्राहक"/>
                 <button onClick={() => removeStat(i)} className="p-2 rounded-lg hover:bg-red-50 text-red-400 flex-shrink-0"><X size={14}/></button>
@@ -233,7 +233,7 @@ export default function AboutAdminPage() {
           </div>
           <div className="space-y-2">
             <div className="grid grid-cols-3 gap-2">
-              <input value={newStat.value} onChange={e => setNewStat(p => ({ ...p, value: e.target.value }))} placeholder="Value (73,000+)" className="px-3 py-2 border border-orange-200 rounded-xl text-sm focus:outline-none focus:border-primary"/>
+              <input value={newStat.value} onChange={e => setNewStat(p => ({ ...p, value: e.target.value }))} placeholder="Value (84,000+)" className="px-3 py-2 border border-orange-200 rounded-xl text-sm focus:outline-none focus:border-primary"/>
               <input value={newStat.label} onChange={e => setNewStat(p => ({ ...p, label: e.target.value }))} placeholder="Label (EN)" className="px-3 py-2 border border-orange-200 rounded-xl text-sm focus:outline-none focus:border-primary"/>
               <input value={newStat.labelHi} onChange={e => setNewStat(p => ({ ...p, labelHi: e.target.value }))} placeholder="Label (HI)" className="px-3 py-2 border border-orange-200 rounded-xl text-sm focus:outline-none focus:border-primary"/>
             </div>

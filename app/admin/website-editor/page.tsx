@@ -16,8 +16,8 @@ const DEFAULTS = {
   cta1Text:'Book Appointment @ ₹11',cta1Link:'/book-appointment',
   cta2Text:'Explore Vastu Store',cta2Link:'/vastu-store',
   servicesButtonText:'View All 25+ Services',
-  trustBadges:[{label:'IVAF Awarded',order:0},{label:'73,000+ Consultations',order:1},{label:'New Delhi Recognized',order:2}],
-  stats:[{value:'73,000+',label:'Happy Clients',order:0},{value:'15+',label:'Years Experience',order:1},{value:'25+',label:'Services',order:2},{value:'50+',label:'Cities Served',order:3}],
+  trustBadges:[{label:'IVAF Awarded',order:0},{label:'84,000+ Consultations',order:1},{label:'New Delhi Recognized',order:2}],
+  stats:[{value:'84,000+',label:'Happy Clients',order:0},{value:'15+',label:'Years Experience',order:1},{value:'25+',label:'Services',order:2},{value:'50+',label:'Cities Served',order:3}],
 };
 const BG_DEFAULTS={bg_animations_enabled:true,bg_particles_enabled:true,bg_gold_intensity:0.6,bg_animation_speed:1.0,bg_particle_opacity:0.4,bg_star_density:80};
 

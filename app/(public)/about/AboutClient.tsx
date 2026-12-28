@@ -13,11 +13,11 @@ import { CheckCircle } from 'lucide-react';
 const DEFAULTS = {
   photo: '', doctorName: 'Dr. Pranveer Pratap Singh Tomar', designation: 'IVAF Certified Vastu Expert',
   hero: { title: 'About Vastu Arya', subtitle: "India's Premier Vastu & Astrology Platform" },
-  bio: { en: "Dr. PPS Tomar is one of India's most respected Vastu Shastra experts. Awarded by the IVAF (USA) and recognized in New Delhi, he has transformed over 73,000 lives.", hi: 'डॉ. PPS तोमर भारत के सबसे सम्मानित वास्तु शास्त्र विशेषज्ञों में से एक हैं। IVAF (USA) द्वारा प्रमाणित, उन्होंने 73,000+ जीवन बदले हैं।' },
+  bio: { en: "Dr. PPS Tomar is one of India's most respected Vastu Shastra experts. Awarded by the IVAF (USA) and recognized in New Delhi, he has transformed over 84,000 lives.", hi: 'डॉ. PPS तोमर भारत के सबसे सम्मानित वास्तु शास्त्र विशेषज्ञों में से एक हैं। IVAF (USA) द्वारा प्रमाणित, उन्होंने 84,000+ जीवन बदले हैं।' },
   mission: { en: 'To transform lives through authentic Vastu Shastra and make expert guidance accessible to every Indian household.', hi: 'प्रामाणिक वास्तु शास्त्र के माध्यम से जीवन बदलना।' },
-  credentials: ['IVAF Certified Expert (International Vedic Astrology Federation, USA)', 'Vastu Vadana Doctorate Degree', 'New Delhi Government Recognition & Award', 'ALLSO Award Winner', '73,000+ Clients Transformed', '15+ Years of Expert Practice'],
+  credentials: ['IVAF Certified Expert (International Vedic Astrology Federation, USA)', 'Vastu Vadana Doctorate Degree', 'New Delhi Government Recognition & Award', 'ALLSO Award Winner', '84,000+ Clients Transformed', '15+ Years of Expert Practice'],
   // CHANGED: 100+ → 25+
-  stats: [{ value: '73,000+', label: 'Happy Clients', labelHi: 'खुश ग्राहक' }, { value: '15+', label: 'Years Experience', labelHi: 'साल का अनुभव' }, { value: '25+', label: 'Services Offered', labelHi: 'सेवाएं' }, { value: '50+', label: 'Cities Covered', labelHi: 'शहर' }],
+  stats: [{ value: '84,000+', label: 'Happy Clients', labelHi: 'खुश ग्राहक' }, { value: '15+', label: 'Years Experience', labelHi: 'साल का अनुभव' }, { value: '25+', label: 'Services Offered', labelHi: 'सेवाएं' }, { value: '50+', label: 'Cities Covered', labelHi: 'शहर' }],
   cta: { title: 'Ready to Transform Your Life?', buttonText: 'Book Appointment @ ₹11' },
   showMission: true, showStats: true, showCredentials: true,
 };

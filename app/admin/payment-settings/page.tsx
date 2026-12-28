@@ -1,8 +1,8 @@
 'use client';
 /**
- * Admin Payment Settings Page — FIXED
+ * Admin Payment Settings Page — CONNECTED to /api/payment/settings
  * - Route: /admin/payment-settings
- * - Calls: /payment/admin/upi-config (not /payment/upi-config)
+ * - Calls: GET/PUT /payment/settings (verified backend route)
  * - Defaults: aryavartguna@ybl (primary) + vastuarya@ybl (fallback)
  * - Removed all references to vastuarya@upi (INVALID)
  */
@@ -42,7 +42,7 @@ export default function PaymentSettingsPage() {
   };
 
   useEffect(() => {
-    api.get('/payment/admin/upi-config')
+    api.get('/payment/settings')
       .then(r => setSettings({ ...DEFAULT, ...(r.data.data || r.data) }))
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -56,7 +56,7 @@ export default function PaymentSettingsPage() {
     }
     setSaving(true);
     try {
-      await api.put('/payment/admin/upi-config', settings);
+      await api.put('/payment/settings', settings);
       showToast('Payment settings saved successfully!', true);
     } catch {
       showToast('Failed to save settings. Please try again.', false);

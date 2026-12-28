@@ -1,12 +1,11 @@
 'use client';
 import { useEffect } from 'react';
-import { useUIStore } from '../store/uiStore';
+import { useUIStore, ThemeMode } from '../store/uiStore';
 import { Lang } from '../types';
 
 /**
  * Providers — runs once on client after hydration.
- * Restores persisted lang from localStorage WITHOUT causing hydration mismatch,
- * because this only runs after the initial render is committed to the DOM.
+ * Restores persisted lang and theme from localStorage WITHOUT causing hydration mismatch.
  */
 export default function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -14,6 +13,12 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       const saved = localStorage.getItem('vastu_lang') as Lang | null;
       if (saved && (saved === 'en' || saved === 'hi')) {
         useUIStore.getState().setLang(saved);
+      }
+      const savedTheme = localStorage.getItem('vastu_theme') as ThemeMode | null;
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        useUIStore.getState().setTheme(savedTheme);
+      } else if (document.documentElement.classList.contains('dark')) {
+        useUIStore.getState().setTheme('dark');
       }
     } catch {}
   }, []);

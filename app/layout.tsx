@@ -2,10 +2,37 @@
 import type { Metadata, Viewport } from 'next';
 import dynamic from 'next/dynamic';
 import Script from 'next/script';
+import { DM_Sans, Playfair_Display, Cinzel, Noto_Sans_Devanagari } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import { vastuAryaJsonLd } from '@/lib/seo';
 import Providers from '../components/Providers';
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-cinzel',
+  display: 'swap',
+});
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-devanagari',
+  display: 'swap',
+  preload: false,
+});
 
 const LuxuryBackground = dynamic(
   () => import('../components/ui/LuxuryBackground'),
@@ -26,7 +53,7 @@ const LuxuryBackground = dynamic(
 // only stops the unwanted AUTOMATIC zoom on input focus, not manual
 // zoom, which nobody asked to remove.
 export const viewport: Viewport = {
-  width: 'device-width', initialScale: 1, maximumScale: 1, themeColor: '#FF6B00',
+  width: 'device-width', initialScale: 1, maximumScale: 1, themeColor: '#C4511D',
 };
 
 export const metadata: Metadata = {
@@ -35,12 +62,12 @@ export const metadata: Metadata = {
     default:  'Vastu Arya - IVAF Certified Vastu and Astrology Consultancy | Dr. PPS Tomar',
     template: '%s | Vastu Arya',
   },
-  description: "India's premier Vastu Shastra, Astrology and Numerology platform by Dr. PPS Tomar - IVAF Certified Expert. 73,000+ happy clients. Book from just Rs.11.",
+  description: "India's premier Vastu Shastra, Astrology and Numerology platform by Dr. PPS Tomar - IVAF Certified Expert. 84,000+ happy clients. Book from just Rs.11.",
   keywords: ['vastu shastra','vastu expert India','vastu arya','Dr PPS Tomar','IVAF certified vastu consultant','astrology consultation','numerology expert','online vastu consultation','home vastu','business vastu','vastu remedies','gemstone guidance','rudraksha consultation','vastu new delhi'],
   alternates: { canonical: 'https://www.vastuarya.com/' },
   openGraph: {
     title:       'Vastu Arya - Transform Your Space, Transform Your Life',
-    description: "India's premier Vastu and Astrology platform by IVAF Certified Expert Dr. PPS Tomar. 73,000+ Happy Clients.",
+    description: "India's premier Vastu and Astrology platform by IVAF Certified Expert Dr. PPS Tomar. 84,000+ Happy Clients.",
     url:         'https://www.vastuarya.com',
     siteName:    'Vastu Arya',
     locale:      'en_IN',
@@ -67,7 +94,7 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
     other: [
-      { rel: 'mask-icon', url: '/favicon.ico', color: '#FF6B00' },
+      { rel: 'mask-icon', url: '/favicon.ico', color: '#C4511D' },
     ],
   },
   appleWebApp: {
@@ -82,10 +109,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${playfair.variable} ${cinzel.variable} ${notoDevanagari.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Prevent flash of wrong theme on page refresh */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('vastu_theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(vastuAryaJsonLd) }}
@@ -114,8 +145,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           position="top-right"
           toastOptions={{
             duration: 3500,
-            style: { background: '#1A0A00', color: '#FFF8F0', fontFamily: 'DM Sans, sans-serif', border: '1px solid rgba(212,160,23,0.2)' },
-            success: { iconTheme: { primary: '#D4A017', secondary: '#FFF8F0' } },
+            style: { background: '#21150C', color: '#FAF6EF', fontFamily: 'var(--font-dm-sans), DM Sans, sans-serif', border: '1px solid rgba(201,155,46,0.3)' },
+            success: { iconTheme: { primary: '#C99B2E', secondary: '#FAF6EF' } },
           }}
         />
       </body>

@@ -33,10 +33,10 @@ api.interceptors.response.use(
 
     // Only retry on genuine cold-start / transient errors — never 4xx
     const status = error.response?.status ?? 0;
+    const isNetworkError =
+      error.code === 'ECONNABORTED' || error.code === 'ERR_NETWORK';
     const isColdStart =
-      (error.code === 'ECONNABORTED' || error.code === 'ERR_NETWORK' ||
-       status === 502 || status === 503) &&
-      status < 400; // don't retry auth/validation failures
+      (isNetworkError && status === 0) || status === 502 || status === 503;
 
     if (isColdStart && cfg && !cfg._retry) {
       cfg._retry = true;
@@ -59,6 +59,40 @@ api.interceptors.response.use(
 );
 
 export default api;
+
+// ── Lightweight GET deduplicator + short TTL cache ───────────────────────────
+// Prevents Navbar, Footer, and HomeClient from firing identical concurrent
+// requests to Render on every page load.
+const GET_CACHE_TTL_MS = 30_000;
+const getCache = new Map<string, { ts: number; data: any }>();
+const inFlight = new Map<string, Promise<any>>();
+
+function cachedGet(key: string, fetcher: () => Promise<any>) {
+  const now = Date.now();
+  const hit = getCache.get(key);
+  if (hit && now - hit.ts < GET_CACHE_TTL_MS) {
+    return Promise.resolve(hit.data);
+  }
+  const existing = inFlight.get(key);
+  if (existing) return existing;
+
+  const p = fetcher()
+    .then((res) => {
+      getCache.set(key, { ts: Date.now(), data: res });
+      return res;
+    })
+    .finally(() => {
+      inFlight.delete(key);
+    });
+  inFlight.set(key, p);
+  return p;
+}
+
+function invalidateCache(prefix: string) {
+  getCache.forEach((_, k) => {
+    if (k.startsWith(prefix)) getCache.delete(k);
+  });
+}
 
 // ── API modules ───────────────────────────────────────────────────────────────
 
@@ -118,11 +152,11 @@ export const settingsAPI = {
   createPopup:  (d: any) => api.post('/settings/popups', d),
   updatePopup:  (id: string, d: any) => api.put(`/settings/popups/${id}`, d),
   deletePopup:  (id: string) => api.delete(`/settings/popups/${id}`),
-  getSliders:   () => api.get('/settings/sliders'),
+  getSliders:   () => cachedGet('sliders', () => api.get('/settings/sliders')),
   getAllSliders: () => api.get('/settings/sliders/all'),
-  createSlider: (d: any) => api.post('/settings/sliders', d),
-  updateSlider: (id: string, d: any) => api.put(`/settings/sliders/${id}`, d),
-  deleteSlider: (id: string) => api.delete(`/settings/sliders/${id}`),
+  createSlider: (d: any) => api.post('/settings/sliders', d).then(r => { invalidateCache('sliders'); return r; }),
+  updateSlider: (id: string, d: any) => api.put(`/settings/sliders/${id}`, d).then(r => { invalidateCache('sliders'); return r; }),
+  deleteSlider: (id: string) => api.delete(`/settings/sliders/${id}`).then(r => { invalidateCache('sliders'); return r; }),
 };
 
 export const adminAPI = {
@@ -141,9 +175,9 @@ export const contentAPI = {
 };
 
 export const configAPI = {
-  get:    () => api.get('/config'),
-  getAll: () => api.get('/config'),
-  update: (d: Record<string, any>) => api.put('/config', d),
+  get:    () => cachedGet('config', () => api.get('/config')),
+  getAll: () => cachedGet('config', () => api.get('/config')),
+  update: (d: Record<string, any>) => api.put('/config', d).then(r => { invalidateCache('config'); return r; }),
 };
 
 export const uploadAPI = {
@@ -160,15 +194,15 @@ export const reviewsAPI = {
 };
 
 export const homepageSettingsAPI = {
-  get:    () => api.get('/homepage/settings'),
-  update: (d: any) => api.put('/homepage/settings', d),
+  get:    () => cachedGet('homepageSettings', () => api.get('/homepage/settings')),
+  update: (d: any) => api.put('/homepage/settings', d).then(r => { invalidateCache('homepageSettings'); return r; }),
 };
 
 export const testimonialsAPI = {
-  getAll:  (p?: any) => api.get('/homepage/testimonials', { params: p }),
-  create:  (d: any) => api.post('/homepage/testimonials', d),
-  update:  (id: string, d: any) => api.put(`/homepage/testimonials/${id}`, d),
-  delete:  (id: string) => api.delete(`/homepage/testimonials/${id}`),
+  getAll:  (p?: any) => cachedGet(`testimonials:${JSON.stringify(p || {})}`, () => api.get('/homepage/testimonials', { params: p })),
+  create:  (d: any) => api.post('/homepage/testimonials', d).then(r => { invalidateCache('testimonials:'); return r; }),
+  update:  (id: string, d: any) => api.put(`/homepage/testimonials/${id}`, d).then(r => { invalidateCache('testimonials:'); return r; }),
+  delete:  (id: string) => api.delete(`/homepage/testimonials/${id}`).then(r => { invalidateCache('testimonials:'); return r; }),
 };
 
 export const themeSettingsAPI = {

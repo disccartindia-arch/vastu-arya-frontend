@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#FBF2E2"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A561E" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#7A561E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#7A561E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldFrame" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F7DF92"/>
+      <stop offset="35%" stop-color="#D4A438"/>
+      <stop offset="70%" stop-color="#A87A1F"/>
+      <stop offset="100%" stop-color="#EAD07A"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8952E"/>
+      <stop offset="50%" stop-color="#E8C25E"/>
+      <stop offset="100%" stop-color="#9A6D1B"/>
+    </linearGradient>
+    <linearGradient id="parchment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F3E5C8"/>
+    </linearGradient>
+    <linearGradient id="saffron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A3C"/>
+      <stop offset="100%" stop-color="#D95300"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <ellipse cx="128" cy="208" rx="60" ry="12" fill="url(#shadow)"/>
+
+  <!-- Subtle outer celestial orbit ring -->
+  <ellipse cx="128" cy="128" rx="84" ry="28" fill="none" stroke="url(#goldLine)" stroke-opacity="0.4" stroke-width="2" transform="rotate(-24 128 128)"/>
+  <circle cx="57" cy="153" r="4.5" fill="url(#goldFrame)"/>
+  <circle cx="198" cy="100" r="3.5" fill="url(#saffron)"/>
+
+  <!-- Plaque depth / shadow edge -->
+  <rect x="66" y="72" width="124" height="124" rx="14" fill="#8C6218"/>
+  <!-- Outer antique-gold Kundli plate -->
+  <rect x="66" y="66" width="124" height="124" rx="14" fill="url(#goldFrame)"/>
+  <!-- Inner parchment inset -->
+  <rect x="75" y="75" width="106" height="106" rx="8" fill="url(#parchment)" stroke="#B08124" stroke-width="1.2"/>
+
+  <!-- Classic North-Indian Vedic Kundli Chart Geometry -->
+  <g fill="none" stroke="url(#goldLine)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="86" y="86" width="84" height="84" rx="2"/>
+    <line x1="86" y1="86" x2="170" y2="170"/>
+    <line x1="170" y1="86" x2="86" y2="170"/>
+    <polygon points="128,86 170,128 128,170 86,128"/>
+  </g>
+
+  <!-- Delicate planetary dot markers inside houses -->
+  <circle cx="128" cy="104" r="3" fill="url(#saffron)"/>
+  <circle cx="152" cy="128" r="2.6" fill="#B08124"/>
+  <circle cx="104" cy="128" r="2.6" fill="#B08124"/>
+  <circle cx="128" cy="152" r="2.6" fill="#B08124"/>
+  <circle cx="128" cy="128" r="4.5" fill="url(#goldFrame)" stroke="#9A6D1B" stroke-width="1"/>
+
+  <!-- Decorative saffron & gold star spark -->
+  <g transform="translate(186 64)">
+    <path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z" fill="url(#goldFrame)"/>
+  </g>
+</svg>

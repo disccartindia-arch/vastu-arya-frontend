@@ -32,6 +32,7 @@ import CartDrawer from '../../../components/common/CartDrawer';
 import WhatsAppButton from '../../../components/common/WhatsAppButton';
 import VastuAIGuide from '../../../components/common/VastuAIGuide';
 import PriceDisplay from '../../../components/common/PriceDisplay';
+import ServiceIcon from '../../../components/services/ServiceIcon';
 import UpiPaymentModal from '../../../components/payment/UpiPaymentModal';
 import { useUIStore } from '../../../store/uiStore';
 import { servicesAPI } from '../../../lib/api';
@@ -92,7 +93,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="py-14 bg-cream">
+        <section className="py-12 bg-transparent">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -108,7 +109,7 @@ export default function ServicesPage() {
                     transition={{ delay: i * 0.05 }}
                     className="bg-white rounded-2xl p-6 hover:shadow-orange transition-all border border-orange-50 group"
                   >
-                    <div className="text-4xl mb-3">{s.icon}</div>
+                    <ServiceIcon slug={s.slug} title={lang === 'hi' && s.title.hi ? s.title.hi : s.title.en} />
                     <h3 className="font-display font-bold text-text-dark text-lg mb-2 group-hover:text-primary transition-colors">
                       {lang === 'hi' && s.title.hi ? s.title.hi : s.title.en}
                     </h3>
@@ -125,7 +126,7 @@ export default function ServicesPage() {
                             onClick={() => setShowAppointmentPopup(true)}
                             className="flex-1 bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl text-sm font-semibold transition-all"
                           >
-                            {lang === 'en' ? '📅 Book @ ₹11' : '📅 ₹11 में बुक करें'}
+                            {lang === 'en' ? 'Book @ ₹11' : '₹11 में बुक करें'}
                           </button>
                           <button
                             onClick={() => openUpi(s)}

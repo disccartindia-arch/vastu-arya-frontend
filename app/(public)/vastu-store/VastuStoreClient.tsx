@@ -12,6 +12,7 @@ import { productsAPI } from '../../../lib/api';
 import { Product } from '../../../types';
 import { STORE_CATEGORIES } from '../../../lib/utils';
 import Link from 'next/link';
+import Image from 'next/image';
 
 // Only show products with a valid image URL
 function hasValidImage(url: string | null | undefined): boolean {
@@ -27,9 +28,9 @@ function filterWithImages(products: Product[]): Product[] {
 }
 
 export default function VastuStorePage() {
-  const { lang }     = useUIStore();
-  const [featured,   setFeatured]   = useState<Product[]>([]);
-  const [newLaunch,  setNewLaunch]  = useState<Product[]>([]);
+  const { lang } = useUIStore();
+  const [featured, setFeatured] = useState<Product[]>([]);
+  const [newLaunch, setNewLaunch] = useState<Product[]>([]);
 
   useEffect(() => {
     productsAPI.getAll({ isFeatured: true, limit: 8 }).then(r => setFeatured(filterWithImages(r.data.data || [])));
@@ -40,30 +41,42 @@ export default function VastuStorePage() {
     <>
       <Navbar />
       <main>
-        <section className="bg-dark-gradient py-16 text-center relative overflow-hidden">
-          <div className="absolute inset-0 mandala-bg opacity-10" />
-          <div className="relative">
-            <div className="text-5xl mb-3">🙏</div>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-3">
+        <section className="bg-dark-gradient py-12 text-center relative overflow-hidden">
+          <div className="absolute inset-0 mandala-bg opacity-25" />
+          <div className="relative max-w-2xl mx-auto px-4">
+            <span className="inline-block font-accent text-[11px] tracking-[0.22em] uppercase mb-2 px-3 py-1 rounded-full" style={{ color: '#E5C168', border: '1px solid rgba(201,155,46,0.3)', background: 'rgba(201,155,46,0.08)' }}>
+              Vedic Vastu &amp; Astrology
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-2.5">
               {lang === 'en' ? 'Vastu Store' : 'वास्तु स्टोर'}
             </h1>
-            <p className="text-gray-300 text-lg max-w-xl mx-auto">
+            <p className="text-stone-300 text-base sm:text-lg max-w-xl mx-auto">
               {lang === 'en' ? 'Authentic spiritual products for positive energy & prosperity' : 'सकारात्मक ऊर्जा के लिए प्रामाणिक उत्पाद'}
             </p>
           </div>
         </section>
 
-        <section className="py-14 bg-cream">
+        <section className="py-12 bg-transparent">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="font-display text-2xl font-bold text-text-dark text-center mb-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-text-dark text-center mb-8">
               {lang === 'en' ? 'Shop by Category' : 'श्रेणी अनुसार खरीदें'}
             </h2>
-            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
               {STORE_CATEGORIES.map(cat => (
                 <Link key={cat.slug} href={`/vastu-store/${cat.slug}`}
-                  className="flex flex-col items-center p-4 bg-white rounded-2xl hover:shadow-orange hover:border-primary/20 border border-transparent transition-all group text-center">
-                  <span className="text-3xl mb-2 group-hover:scale-110 transition-transform">{cat.emoji}</span>
-                  <span className="text-xs font-semibold text-text-mid group-hover:text-primary transition-colors">{lang === 'hi' ? cat.labelHi : cat.label}</span>
+                  className="flex flex-col items-center p-4 bg-white rounded-2xl hover:shadow-orange hover:border-gold/40 border border-orange-100/70 transition-all duration-300 group text-center">
+                  <div className="relative w-20 h-20 rounded-2xl overflow-hidden mb-3 shadow-sm ring-1 ring-amber-200/50 transition-transform duration-300 group-hover:scale-105" style={{ background: '#FFF8EE' }}>
+                    <Image
+                      src={cat.image}
+                      alt={lang === 'hi' ? cat.labelHi : cat.label}
+                      fill
+                      sizes="80px"
+                      unoptimized
+                      loading="eager"
+                      className="object-cover"
+                    />
+                  </div>
+                  <span className="text-xs sm:text-sm font-semibold text-text-mid group-hover:text-primary transition-colors">{lang === 'hi' ? cat.labelHi : cat.label}</span>
                 </Link>
               ))}
             </div>
@@ -71,7 +84,7 @@ export default function VastuStorePage() {
         </section>
 
         {featured.length > 0 && (
-          <section className="py-14 bg-white">
+          <section className="py-12 bg-white/80 backdrop-blur-[2px]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="font-display text-2xl font-bold text-text-dark">
@@ -86,7 +99,7 @@ export default function VastuStorePage() {
         )}
 
         {newLaunch.length > 0 && (
-          <section className="py-14 bg-cream">
+          <section className="py-12 bg-transparent">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <h2 className="font-display text-2xl font-bold text-text-dark mb-8">
                 {lang === 'en' ? '✨ Newly Launched' : '✨ नए लॉन्च'}

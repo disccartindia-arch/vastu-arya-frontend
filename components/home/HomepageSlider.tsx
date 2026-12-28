@@ -2,6 +2,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { settingsAPI } from '../../lib/api';
+import { optimizeImageUrl } from '../../lib/imageOptimize';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Slide {
@@ -58,10 +59,12 @@ export default function HomepageSlider() {
           style={{ opacity: i === current ? 1 : 0, zIndex: i === current ? 1 : 0 }}
         >
           <img
-            src={s.image}
+            src={optimizeImageUrl(s.image, 1200)}
             alt={s.title || 'Vastu Arya'}
             className="w-full h-full object-cover"
             loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={i === 0 ? 'high' : 'low'}
           />
           {/* Dark overlay */}
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 100%)' }}/>
@@ -86,7 +89,7 @@ export default function HomepageSlider() {
               <Link
                 href={slide.ctaLink}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(135deg,#FF6B00,#FF9933)', boxShadow: '0 4px 20px rgba(255,107,0,0.4)' }}
+                style={{ background: 'linear-gradient(135deg,#C4511D,#A63F12)', boxShadow: '0 4px 18px rgba(196,81,29,0.35)' }}
               >
                 {slide.ctaText}
               </Link>
@@ -126,7 +129,7 @@ export default function HomepageSlider() {
                 style={{
                   height: '6px',
                   width: i === current ? '24px' : '6px',
-                  background: i === current ? '#FF6B00' : 'rgba(255,255,255,0.5)',
+                  background: i === current ? '#C99B2E' : 'rgba(255,255,255,0.5)',
                 }}
               />
             ))}

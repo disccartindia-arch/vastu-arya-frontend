@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useUIStore } from '../../store/uiStore';
 import { Service } from '../../types';
 import PriceDisplay from '../common/PriceDisplay';
+import ServiceIcon from '../services/ServiceIcon';
 import { ArrowRight } from 'lucide-react';
 
 interface Props { services: Service[]; onBookAppointment: () => void; servicesButtonText?: string; }
@@ -11,7 +12,7 @@ interface Props { services: Service[]; onBookAppointment: () => void; servicesBu
 export default function FeaturedServices({ services, onBookAppointment, servicesButtonText }: Props) {
   const { lang } = useUIStore();
   return (
-    <section className="py-20 bg-cream mandala-bg">
+    <section className="py-14 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
           <span className="font-accent text-primary text-sm tracking-widest uppercase">Our Services</span>
@@ -20,8 +21,8 @@ export default function FeaturedServices({ services, onBookAppointment, services
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, i) => (
-            <motion.div key={service._id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -8 }} className="glass-card rounded-2xl p-6 hover:shadow-orange-lg transition-all cursor-pointer group">
-              <div className="text-4xl mb-4">{service.icon}</div>
+            <motion.div key={service._id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} whileHover={{ y: -6 }} className="glass-card rounded-2xl p-6 hover:shadow-orange-lg transition-all cursor-pointer group">
+              <ServiceIcon slug={service.slug} title={lang === 'en' ? service.title.en : (service.title.hi || service.title.en)} />
               <h3 className="font-display font-bold text-text-dark text-lg mb-2 group-hover:text-primary transition-colors">{lang === 'en' ? service.title.en : (service.title.hi || service.title.en)}</h3>
               <p className="text-text-light text-sm mb-4 leading-relaxed line-clamp-2">{lang === 'en' ? service.shortDesc.en : (service.shortDesc.hi || service.shortDesc.en)}</p>
               <PriceDisplay original={service.originalPrice} offer={service.offerPrice} size="sm" />

@@ -4,7 +4,7 @@ import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = buildMetadata({
   title:       "Vastu Shastra and Astrology Consultancy by Dr. PPS Tomar - IVAF Certified",
-  description: "India most trusted Vastu Shastra and Astrology platform. Dr. PPS Tomar - IVAF Certified Expert - has transformed 73000+ homes and businesses. Book from just Rs.11.",
+  description: "India most trusted Vastu Shastra and Astrology platform. Dr. PPS Tomar - IVAF Certified Expert - has transformed 84000+ homes and businesses. Book from just Rs.11.",
   path:        "/",
 });
 

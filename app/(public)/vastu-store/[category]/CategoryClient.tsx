@@ -28,6 +28,7 @@ import { productsAPI } from '../../../../lib/api';
 import { Product } from '../../../../types';
 import { STORE_CATEGORIES } from '../../../../lib/utils';
 import Link from 'next/link';
+import Image from 'next/image';
 
 function hasValidImage(url: string | null | undefined): boolean {
   if (!url || typeof url !== 'string') return false;
@@ -68,8 +69,22 @@ export default function CategoryPage() {
       <main>
         <section className="bg-dark-gradient py-12 text-center relative">
           <div className="absolute inset-0 mandala-bg opacity-10" />
-          <div className="relative">
-            <div className="text-5xl mb-2">{cat?.emoji || '🕉️'}</div>
+          <div className="relative flex flex-col items-center">
+            {cat?.image ? (
+              <div className="relative w-20 h-20 rounded-2xl overflow-hidden mb-3 shadow-lg ring-2 ring-amber-300/40" style={{ background: '#FFF8EE' }}>
+                <Image
+                  src={cat.image}
+                  alt={lang === 'hi' ? cat.labelHi : cat.label}
+                  fill
+                  sizes="80px"
+                  unoptimized
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            ) : (
+              <div className="text-5xl mb-2">{cat?.emoji || '🕉️'}</div>
+            )}
             <h1 className="font-display text-3xl font-bold text-white">
               {cat ? (lang === 'hi' ? cat.labelHi : cat.label) : category}
             </h1>

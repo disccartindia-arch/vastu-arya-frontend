@@ -19,14 +19,14 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer style={{ background: '#0D0500', color: '#9CA3AF' }}>
+    <footer style={{ background: '#21150C', color: '#C2B6A6' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0" style={{ border: '2px solid rgba(212,160,23,0.35)' }}>
-              <img src="/logo.jpg" alt="Vastu Arya" className="w-full h-full object-cover" />
+            <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0" style={{ border: '2px solid rgba(201,155,46,0.4)' }}>
+              <img src="/logo.jpg" alt="Vastu Arya" width={48} height={48} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
-            <div><div className="font-display font-bold text-xl text-white">Vastu Arya</div><div className="text-xs font-accent" style={{ color: '#D4A017' }}>IVAF Certified</div></div>
+            <div><div className="font-display font-bold text-xl text-white">Vastu Arya</div><div className="text-xs font-accent" style={{ color: '#C99B2E' }}>IVAF Certified</div></div>
           </div>
           <p className="text-sm leading-relaxed mb-4 text-gray-500">{t('footer.tagline')}</p>
         </div>

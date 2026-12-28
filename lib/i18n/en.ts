@@ -9,7 +9,7 @@ const en = {
     // Cleanup): removed leaf emoji, renamed "Vastu Feed" → "Vastu Community"
     // per explicit instruction.
     vastuFeed: 'Vastu Community',
-    vastuAI: '✨ AI Vastu',
+    vastuAI: 'AI Vastu',
     blog: 'Blog',
     about: 'About',
     contact: 'Contact',
@@ -59,9 +59,9 @@ const en = {
   home: {
     hero: {
       badge: '🏆 IVAF Certified • New Delhi Recognized • 15+ Years',
-      trustBadges: ['IVAF Awarded', '73,000+ Consultations', 'New Delhi Recognized'],
+      trustBadges: ['IVAF Awarded', '84,000+ Consultations', 'New Delhi Recognized'],
       stats: [
-        { value: '73,000+', label: 'Happy Clients' },
+        { value: '84,000+', label: 'Happy Clients' },
         { value: '15+', label: 'Years Experience' },
         { value: '100+', label: 'Services' },
         { value: '50+', label: 'Cities Served' },
@@ -97,10 +97,10 @@ const en = {
     subtitle: "India's Premier Vastu & Astrology Platform",
     expert: 'Meet the Expert',
     name: 'Dr. PPS Tomar — IVAF Certified Master',
-    description: 'Dr. PPS Tomar is one of India\'s most respected Vastu Shastra experts, holding a prestigious Doctorate degree in Vastu Vadana. Awarded by the International Vedic Astrology Federation (IVAF LLC, USA) and recognized in New Delhi, Dr. PPS Tomar has transformed over 73,000 lives.',
+    description: 'Dr. PPS Tomar is one of India\'s most respected Vastu Shastra experts, holding a prestigious Doctorate degree in Vastu Vadana. Awarded by the International Vedic Astrology Federation (IVAF LLC, USA) and recognized in New Delhi, Dr. PPS Tomar has transformed over 84,000 lives.',
     cta: 'Ready to Transform Your Life?',
     bookBtn: 'Book Appointment @ ₹11',
-    credentials: ['IVAF Certified Expert', 'Vastu Vadana Doctorate', 'New Delhi Recognition', '73,000+ Transformations'],
+    credentials: ['IVAF Certified Expert', 'Vastu Vadana Doctorate', 'New Delhi Recognition', '84,000+ Transformations'],
   },
   // Services
   services: {
@@ -265,11 +265,11 @@ const en = {
   },
   // Footer
   footer: {
-    tagline: "India's premier Vastu Shastra & Astrology platform by IVAF Certified Expert Dr. PPS Tomar. 73,000+ Happy Clients.",
+    tagline: "India's premier Vastu Shastra & Astrology platform by IVAF Certified Expert Dr. PPS Tomar. 84,000+ Happy Clients.",
     services: 'Services',
     vastuStore: 'Vastu Store',
     contactUs: 'Contact Us',
-    copyright: '© 2025 Vastu Arya | IVAF Certified | Made with love in India',
+    copyright: '© 2025 Vastu Arya | IVAF Certified',
     privacy: 'Privacy Policy',
     terms: 'Terms',
   },

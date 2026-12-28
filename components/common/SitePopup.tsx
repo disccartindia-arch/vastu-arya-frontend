@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { settingsAPI } from '../../lib/api';
+import { optimizeImageUrl } from '../../lib/imageOptimize';
 
 interface PopupData {
   _id: string;
@@ -95,11 +96,12 @@ export default function SitePopup() {
         {popup.image && (
           <div className="w-full" style={{ maxHeight: '220px', overflow: 'hidden' }}>
             <img
-              src={popup.image}
+              src={optimizeImageUrl(popup.image, 600)}
               alt={popup.title}
               className="w-full object-cover"
               style={{ maxHeight: '220px' }}
-              loading="eager"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         )}

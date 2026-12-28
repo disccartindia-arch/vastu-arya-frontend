@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#FBF2E2"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A561E" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#7A561E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#7A561E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldOuter" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F6DC87"/>
+      <stop offset="35%" stop-color="#D4A438"/>
+      <stop offset="70%" stop-color="#B08124"/>
+      <stop offset="100%" stop-color="#E8C76A"/>
+    </linearGradient>
+    <linearGradient id="goldInner" x1="80%" y1="15%" x2="20%" y2="85%">
+      <stop offset="0%" stop-color="#F3D67B"/>
+      <stop offset="50%" stop-color="#C8952E"/>
+      <stop offset="100%" stop-color="#8E6418"/>
+    </linearGradient>
+    <radialGradient id="goldFace" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F8E7AD"/>
+      <stop offset="55%" stop-color="#D8AB43"/>
+      <stop offset="100%" stop-color="#A67920"/>
+    </radialGradient>
+    <radialGradient id="ruby" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7B8E"/>
+      <stop offset="45%" stop-color="#C81E3B"/>
+      <stop offset="100%" stop-color="#6B0A1B"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F2ECE1"/>
+      <stop offset="100%" stop-color="#BFB39E"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF9C7B"/>
+      <stop offset="50%" stop-color="#E04E2A"/>
+      <stop offset="100%" stop-color="#872310"/>
+    </radialGradient>
+    <radialGradient id="emerald" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#7EE8A8"/>
+      <stop offset="48%" stop-color="#199156"/>
+      <stop offset="100%" stop-color="#094226"/>
+    </radialGradient>
+    <radialGradient id="yellowSapphire" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2A0"/>
+      <stop offset="48%" stop-color="#F2B81B"/>
+      <stop offset="100%" stop-color="#9A6800"/>
+    </radialGradient>
+    <radialGradient id="diamond" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#DCE8F5"/>
+      <stop offset="100%" stop-color="#889EB8"/>
+    </radialGradient>
+    <radialGradient id="blueSapphire" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#7FA8FF"/>
+      <stop offset="45%" stop-color="#1D4FB8"/>
+      <stop offset="100%" stop-color="#0A1F5A"/>
+    </radialGradient>
+    <radialGradient id="hessonite" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFC278"/>
+      <stop offset="48%" stop-color="#B85C16"/>
+      <stop offset="100%" stop-color="#5A2506"/>
+    </radialGradient>
+    <radialGradient id="catsEye" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E6E49C"/>
+      <stop offset="48%" stop-color="#8C8C42"/>
+      <stop offset="100%" stop-color="#3E4018"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <ellipse cx="128" cy="206" rx="56" ry="12" fill="url(#shadow)"/>
+
+  <!-- Bail ring -->
+  <ellipse cx="128" cy="48" rx="10" ry="13" fill="none" stroke="url(#goldOuter)" stroke-width="6"/>
+  <rect x="121" y="54" width="14" height="10" rx="3" fill="url(#goldInner)"/>
+
+  <!-- Outer medallion thickness -->
+  <circle cx="128" cy="133" r="68" fill="#8C6218"/>
+  <circle cx="128" cy="128" r="68" fill="url(#goldOuter)"/>
+  <circle cx="128" cy="128" r="61" fill="url(#goldInner)"/>
+  <circle cx="128" cy="128" r="56" fill="url(#goldFace)"/>
+
+  <!-- Subtle scalloped inner ring -->
+  <circle cx="128" cy="128" r="49" fill="none" stroke="#9C701E" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="128" cy="128" r="24" fill="none" stroke="#9C701E" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- 8 surrounding Navratna gemstones (radius 37 from center) -->
+  <!-- Top: Pearl -->
+  <circle cx="128" cy="91" r="10.5" fill="#9A6D1A"/><circle cx="128" cy="91" r="8.8" fill="url(#pearl)"/>
+  <!-- Top-Right: Red Coral -->
+  <circle cx="154" cy="102" r="10.5" fill="#9A6D1A"/><circle cx="154" cy="102" r="8.8" fill="url(#coral)"/>
+  <!-- Right: Emerald -->
+  <circle cx="165" cy="128" r="10.5" fill="#9A6D1A"/><circle cx="165" cy="128" r="8.8" fill="url(#emerald)"/>
+  <!-- Bottom-Right: Yellow Sapphire -->
+  <circle cx="154" cy="154" r="10.5" fill="#9A6D1A"/><circle cx="154" cy="154" r="8.8" fill="url(#yellowSapphire)"/>
+  <!-- Bottom: Diamond -->
+  <circle cx="128" cy="165" r="10.5" fill="#9A6D1A"/><circle cx="128" cy="165" r="8.8" fill="url(#diamond)"/>
+  <!-- Bottom-Left: Blue Sapphire -->
+  <circle cx="102" cy="154" r="10.5" fill="#9A6D1A"/><circle cx="102" cy="154" r="8.8" fill="url(#blueSapphire)"/>
+  <!-- Left: Hessonite -->
+  <circle cx="91" cy="128" r="10.5" fill="#9A6D1A"/><circle cx="91" cy="128" r="8.8" fill="url(#hessonite)"/>
+  <!-- Top-Left: Cat's Eye -->
+  <circle cx="102" cy="102" r="10.5" fill="#9A6D1A"/><circle cx="102" cy="102" r="8.8" fill="url(#catsEye)"/>
+
+  <!-- Specular highlights on outer gems -->
+  <g fill="#FFFFFF" fill-opacity="0.7">
+    <ellipse cx="125" cy="87.5" rx="2.8" ry="1.8" transform="rotate(-25 125 87.5)"/>
+    <ellipse cx="151" cy="98.5" rx="2.8" ry="1.8" transform="rotate(-25 151 98.5)"/>
+    <ellipse cx="162" cy="124.5" rx="2.8" ry="1.8" transform="rotate(-25 162 124.5)"/>
+    <ellipse cx="151" cy="150.5" rx="2.8" ry="1.8" transform="rotate(-25 151 150.5)"/>
+    <ellipse cx="125" cy="161.5" rx="2.8" ry="1.8" transform="rotate(-25 125 161.5)"/>
+    <ellipse cx="99" cy="150.5" rx="2.8" ry="1.8" transform="rotate(-25 99 150.5)"/>
+    <ellipse cx="88" cy="124.5" rx="2.8" ry="1.8" transform="rotate(-25 88 124.5)"/>
+    <ellipse cx="99" cy="98.5" rx="2.8" ry="1.8" transform="rotate(-25 99 98.5)"/>
+  </g>
+
+  <!-- Center Ruby (Surya) -->
+  <circle cx="128" cy="128" r="18" fill="#8A5F16"/>
+  <circle cx="128" cy="128" r="15.5" fill="url(#ruby)"/>
+  <ellipse cx="122.5" cy="122" rx="5" ry="3" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(-30 122.5 122)"/>
+  <circle cx="133" cy="133" r="2.2" fill="#FF98A8" fill-opacity="0.5"/>
+</svg>
