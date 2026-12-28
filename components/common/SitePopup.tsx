@@ -19,6 +19,16 @@ interface PopupData {
 
 const SESSION_KEY = 'va_popup_seen';
 
+function resolvePopupHref(popup: PopupData): string {
+  const link = (popup.ctaLink || '').trim();
+  const text = `${popup.title || ''} ${popup.content || ''} ${popup.ctaText || ''}`.toLowerCase();
+  const isAiPopup = /\bai\b/.test(text) && /(vastu|analysis|layout)/.test(text);
+  if (isAiPopup && (!link || link.toLowerCase() === '/book-appointment' || link.toLowerCase() === '/book-now')) {
+    return '/vastu-ai';
+  }
+  return link;
+}
+
 export default function SitePopup() {
   const [popup, setPopup] = useState<PopupData | null>(null);
   const [visible, setVisible] = useState(false);
@@ -72,7 +82,7 @@ export default function SitePopup() {
       onClick={close}
     >
       <div
-        className="relative bg-white rounded-2xl shadow-2xl w-full overflow-hidden"
+        className="relative bg-white rounded-2xl shadow-2xl w-full max-h-[90dvh] overflow-y-auto"
         style={{
           maxWidth: '440px',
           transform: visible ? 'scale(1) translateY(0)' : 'scale(0.9) translateY(20px)',
@@ -94,12 +104,11 @@ export default function SitePopup() {
 
         {/* Image */}
         {popup.image && (
-          <div className="w-full" style={{ maxHeight: '220px', overflow: 'hidden' }}>
+          <div className="w-full overflow-hidden max-h-[180px] sm:max-h-[220px]">
             <img
               src={optimizeImageUrl(popup.image, 600)}
               alt={popup.title}
-              className="w-full object-cover"
-              style={{ maxHeight: '220px' }}
+              className="w-full object-cover max-h-[180px] sm:max-h-[220px]"
               loading="lazy"
               decoding="async"
             />
@@ -107,7 +116,7 @@ export default function SitePopup() {
         )}
 
         {/* Content */}
-        <div className="p-6 text-center">
+        <div className="p-4 sm:p-6 text-center">
           {popup.title && (
             <h2 className="font-display text-xl sm:text-2xl font-bold text-gray-800 mb-2 leading-tight">
               {popup.title}
@@ -118,9 +127,9 @@ export default function SitePopup() {
               {popup.content}
             </p>
           )}
-          {popup.ctaText && popup.ctaLink && (
+          {popup.ctaText && resolvePopupHref(popup) && (
             <Link
-              href={popup.ctaLink}
+              href={resolvePopupHref(popup)}
               onClick={close}
               className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl font-bold text-sm text-white transition-all hover:scale-105"
               style={{ background: 'linear-gradient(135deg,#FF6B00,#FF9933)', boxShadow: '0 4px 20px rgba(255,107,0,0.35)' }}

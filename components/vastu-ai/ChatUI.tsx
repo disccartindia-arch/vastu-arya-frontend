@@ -119,7 +119,7 @@ export function AssistantMessage({ m, onRetry, onFollowUp, compact = false }: As
       <img src="/logo.jpg" alt="Dr. PPS Tomar" className="w-8 h-8 rounded-full border border-orange-200 flex-shrink-0" />
       <div className="flex-1 min-w-0">
         <div className="bg-white border border-orange-100 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
-          <div className="flex items-center justify-between mb-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
             <p className="text-[11px] font-bold uppercase tracking-wider text-primary">Dr. PPS Tomar</p>
             <ConfidencePill value={p?.confidence} />
           </div>

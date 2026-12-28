@@ -86,27 +86,27 @@ export default function VastuAIPage() {
   return (
     <>
       <Navbar />
-      <main style={{ background: 'linear-gradient(135deg,#FFFDF7 0%,#FFF8EE 100%)', minHeight: '100vh' }}>
+      <main className="bg-cream min-h-screen">
         {/* Hero */}
-        <section className="py-12 text-center relative overflow-hidden" style={{ background: 'linear-gradient(135deg,#0D0500,#1A0A00)' }}>
-          <div className="absolute inset-0 mandala-bg opacity-10 pointer-events-none" />
+        <section className="py-8 sm:py-12 text-center relative overflow-hidden bg-dark-gradient">
+          <div className="absolute inset-0 mandala-bg opacity-15 pointer-events-none" />
           <div className="relative max-w-3xl mx-auto px-4">
-            <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-4 border" style={{ background: 'rgba(255,107,0,0.15)', borderColor: 'rgba(255,107,0,0.3)', color: '#FF9933' }}>
+            <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4 border" style={{ background: 'rgba(201,155,46,0.14)', borderColor: 'rgba(201,155,46,0.34)', color: '#E5C168' }}>
               <Sparkles size={14} /> AI-Powered Vastu Analysis
             </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="font-display text-3xl sm:text-5xl font-bold text-white mb-3">
+            <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="font-display text-3xl sm:text-5xl font-bold text-white mb-2 sm:mb-3">
               Instant Vastu Guidance
             </motion.h1>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-gray-300 text-base sm:text-lg">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-gray-300 text-sm sm:text-lg">
               Describe your concern, upload photos if you have them, get personalised remedies in seconds.
             </motion.p>
           </div>
         </section>
 
-        <div className="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-5 gap-6">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8 grid lg:grid-cols-5 gap-4 sm:gap-6">
           {/* Composer */}
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-            className="lg:col-span-2 bg-white rounded-3xl p-5 shadow-sm border border-orange-100 h-fit lg:sticky lg:top-24">
+            className="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-orange-100 h-fit lg:sticky lg:top-24">
             <div className="flex items-center gap-3 mb-4 p-3 bg-orange-50 rounded-2xl border border-orange-100">
               <img src="/logo.jpg" alt="Dr. PPS Tomar" className="w-10 h-10 rounded-full border border-orange-200 flex-shrink-0" />
               <div className="flex-1 min-w-0">
@@ -162,13 +162,13 @@ export default function VastuAIPage() {
               )}
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-2 mb-3">
-              <select data-testid="ai-room-select" value={roomType} onChange={e => setRoomType(e.target.value)} className="px-3 py-2 border border-orange-200 rounded-xl text-sm bg-white focus:outline-none focus:border-primary">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+              <select data-testid="ai-room-select" value={roomType} onChange={e => setRoomType(e.target.value)} className="w-full min-w-0 px-3 py-2.5 border border-orange-200 rounded-xl text-sm bg-white focus:outline-none focus:border-primary">
                 <option value="">Room type (optional)</option>
                 {ROOM_TYPES.map(r => <option key={r} value={r}>{r}</option>)}
               </select>
-              <select data-testid="ai-direction-select" value={direction} onChange={e => setDirection(e.target.value)} className="px-3 py-2 border border-orange-200 rounded-xl text-sm bg-white focus:outline-none focus:border-primary">
-                <option value="">Facing direction (optional)</option>
+              <select data-testid="ai-direction-select" value={direction} onChange={e => setDirection(e.target.value)} className="w-full min-w-0 px-3 py-2.5 border border-orange-200 rounded-xl text-sm bg-white focus:outline-none focus:border-primary">
+                <option value="">Direction (optional)</option>
                 {DIRECTIONS.map(d => <option key={d} value={d}>{d}</option>)}
               </select>
             </div>
@@ -185,8 +185,8 @@ export default function VastuAIPage() {
 
           {/* Conversation */}
           <div className="lg:col-span-3">
-            <div className="bg-white rounded-3xl shadow-sm border border-orange-100 flex flex-col min-h-[520px]">
-              <div className="flex-shrink-0 flex items-center justify-between px-5 py-3 border-b border-orange-50">
+            <div className="bg-white rounded-3xl shadow-sm border border-orange-100 flex flex-col min-h-[380px] sm:min-h-[520px]">
+              <div className="flex-shrink-0 flex items-center justify-between px-4 sm:px-5 py-3 border-b border-orange-50">
                 <p className="text-sm font-semibold text-gray-700">Conversation</p>
                 <div className="flex items-center gap-1">
                   <button data-testid="conv-newchat-btn" onClick={clear} title="New chat" className="p-2 rounded-lg hover:bg-orange-50 text-gray-400 hover:text-primary">
@@ -201,7 +201,7 @@ export default function VastuAIPage() {
                 </div>
               </div>
 
-              <div ref={scrollRef} data-testid="conv-log" className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[65vh]">
+              <div ref={scrollRef} data-testid="conv-log" className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4 max-h-[60dvh] sm:max-h-[65vh]">
                 {messages.length === 0 && <EmptyChat onQuick={q => setText(q)} />}
                 {messages.map(m =>
                   m.role === 'user'
@@ -212,8 +212,8 @@ export default function VastuAIPage() {
 
               {/* Persistent booking CTA when we have an answer */}
               {lastAssistant && (
-                <div className="flex-shrink-0 p-4 border-t border-orange-50 grid grid-cols-2 gap-2">
-                  <button data-testid="book-cta-btn" onClick={() => setShowAppointmentPopup(true)} className="flex items-center justify-center gap-1.5 py-3 rounded-xl font-bold text-sm text-white" style={{ background: 'linear-gradient(135deg,#FF6B00,#FF9933)' }}>
+                <div className="flex-shrink-0 p-3.5 sm:p-4 border-t border-orange-50 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button data-testid="book-cta-btn" onClick={() => setShowAppointmentPopup(true)} className="flex items-center justify-center gap-1.5 py-3 rounded-xl font-bold text-sm text-white" style={{ background: 'linear-gradient(135deg,#C4511D,#A63F12)' }}>
                     <Calendar size={14} /> Book Dr. PPS Tomar @ ₹11
                   </button>
                   <a href={`https://wa.me/${WA}?text=${waMsg}`} target="_blank" rel="noopener noreferrer" data-testid="whatsapp-cta-btn" className="flex items-center justify-center gap-1.5 py-3 rounded-xl font-bold text-sm text-white bg-[#25D366]">
