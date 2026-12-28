@@ -42,13 +42,11 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, QrCode, RefreshCw, AlertTriangle } from "lucide-react";
+import { X, RefreshCw, AlertTriangle } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
 import { initiateRazorpayPayment } from "@/lib/razorpay";
-import UpiPaymentModal from "@/components/payment/UpiPaymentModal";
 import LeadGateModal, { LeadGateContext } from "@/components/leads/LeadGateModal";
-import { useUpiPayment } from "@/hooks/useUpiPayment";
 import { useUIStore } from "@/store/uiStore";
 import { useRequireLogin } from "@/hooks/useRequireLogin";
 
@@ -94,7 +92,6 @@ export default function AppointmentPopup({ lang = "en" }: AppointmentPopupProps)
   // available here without a second fetch or asking the customer again.
   const [leadData, setLeadData] = useState<LeadData | null>(null);
 
-  const { openUpiModal, upiModalProps } = useUpiPayment();
   const requireLogin = useRequireLogin();
 
   const loadServices = useCallback(() => {
@@ -137,7 +134,7 @@ export default function AppointmentPopup({ lang = "en" }: AppointmentPopupProps)
     setLeadGateOpen(false);
   };
 
-  const markLeadStatus = (status: "PAID" | "FAILED", paymentMethod?: "razorpay" | "upi_manual") => {
+  const markLeadStatus = (status: "PAID" | "FAILED", paymentMethod?: "razorpay") => {
     if (!leadData) return;
     api.patch(`/leads/${leadData._id}/status`, { status, paymentMethod }).catch(() => {});
   };
@@ -192,49 +189,16 @@ export default function AppointmentPopup({ lang = "en" }: AppointmentPopupProps)
         },
         onFailure: (reason?: string) => {
           markLeadStatus("FAILED", "razorpay");
-          // Razorpay unavailable → auto-open UPI fallback instead of
-          // leaving the customer wondering what to do next.
-          if (reason === "script_load_failed" || reason === "create_order_failed") {
-            toast("Payment gateway unavailable — switching to UPI.", { icon: "ℹ️" });
-            handlePayWithUPI(service);
-          } else if (reason !== "user_dismissed") {
-            toast.error("Payment failed. Please try again or use UPI.");
+          if (reason !== "user_dismissed") {
+            toast.error("Payment failed. Please try again.");
           }
         },
       });
     } catch {
-      toast.error("Could not start Razorpay checkout. Please try UPI instead.");
+      toast.error("Could not start Razorpay checkout. Please try again.");
     } finally {
       setPaying(false);
     }
-  };
-
-  const handlePayWithUPI = (service: Service) => {
-    if (!requireLogin()) { onClose(); return; }
-    setSelectedService(service);
-    syncLeadService(service);
-    openUpiModal({
-      amount: service.offerPrice,
-      itemName: lang === "hi" ? service.title.hi : service.title.en,
-      itemId: service._id,
-      itemType: "service",
-      // CHANGED: UpiPaymentModal's submission form still asks for
-      // name/phone itself (it's a standalone, reusable component used
-      // outside this popup too — e.g. directly on product pages where
-      // no lead exists at all). Pre-filling it here would require
-      // changing UpiPaymentModal's own props, which risks the exact
-      // class of regression that broke booking in Round 1. Instead, we
-      // rely on the ALREADY-WORKING lead-status sync: the lead record
-      // itself (with the customer's real name/phone, already saved)
-      // remains the authoritative pre-payment record, and UPI's own
-      // submission becomes a second, admin-visible confirmation once
-      // payment is reviewed — not a contradiction, just two records
-      // that both correctly exist for different reasons.
-      onPaymentSubmitted: (referenceId: string) => {
-        toast.success(`Payment submitted! Reference: ${referenceId}`);
-        onClose();
-      },
-    });
   };
 
   return (
@@ -330,21 +294,14 @@ export default function AppointmentPopup({ lang = "en" }: AppointmentPopupProps)
                           )}
                         </div>
                       </div>
-                      <div className="mt-2 grid grid-cols-2 gap-2">
+                      <div className="mt-2">
                         <button
                           onClick={() => handlePayWithRazorpay(service)}
                           disabled={paying}
-                          className="py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-60"
+                          className="w-full py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-60"
                           style={{ background: "linear-gradient(135deg,#FF6B00,#FF9933)" }}
                         >
                           {paying && selectedService?._id === service._id ? "Opening…" : `🔒 Pay ₹${service.offerPrice}`}
-                        </button>
-                        <button
-                          onClick={() => handlePayWithUPI(service)}
-                          disabled={paying}
-                          className="py-2.5 rounded-xl border border-primary text-primary font-semibold text-xs flex items-center justify-center gap-1.5 disabled:opacity-60"
-                        >
-                          <QrCode size={12} /> UPI
                         </button>
                       </div>
                     </div>
@@ -355,8 +312,6 @@ export default function AppointmentPopup({ lang = "en" }: AppointmentPopupProps)
           </motion.div>
         )}
       </AnimatePresence>
-
-      <UpiPaymentModal {...upiModalProps} />
     </>
   );
 }

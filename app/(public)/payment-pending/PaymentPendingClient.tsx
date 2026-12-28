@@ -15,7 +15,7 @@ import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PaymentTimeline, { PaymentTimelineStep } from '../../../components/payment/PaymentTimeline';
 import { PAYMENT_ROUTES } from '../../../config/payment.config';
-import { Clock, RefreshCw, MessageCircle, QrCode, Copy } from 'lucide-react';
+import { Clock, RefreshCw, MessageCircle, Copy } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 function PendingContent() {
@@ -124,10 +124,6 @@ function PendingContent() {
                 <RefreshCw size={16} /> Refresh Status Now
               </Link>
             )}
-            <Link href="/book-appointment" data-testid="upi-fallback-btn"
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl border border-orange-200 text-primary font-semibold text-sm">
-              <QrCode size={16} /> Pay via UPI Instead
-            </Link>
             <a href={`https://wa.me/919111036751?text=${waMsg}`} target="_blank" rel="noopener noreferrer" data-testid="whatsapp-help-btn"
               className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-[#25D366] text-white font-semibold text-sm">
               <MessageCircle size={16} /> WhatsApp for Help

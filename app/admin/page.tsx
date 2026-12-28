@@ -19,8 +19,7 @@ const QUICK_ACTIONS: { href: string; icon: any; label: string; desc: string; col
   { href: '/admin/product-generator', icon: Wand2,         label: 'AI Generator',      desc: 'Auto-create products',        color: 'bg-violet-50 text-violet-600 border-violet-100', category: 'store' },
   { href: '/admin/orders',            icon: ShoppingBag,   label: 'Orders',            desc: 'Track store orders',          color: 'bg-pink-50 text-pink-600 border-pink-100',       category: 'store' },
   { href: '/admin/bookings',          icon: Calendar,      label: 'Bookings',          desc: 'Schedule & manage calls',     color: 'bg-purple-50 text-purple-600 border-purple-100', category: 'store' },
-  { href: '/admin/payment-settings',  icon: CreditCard,    label: 'Payment Settings',  desc: 'UPI IDs, Razorpay & COD',     color: 'bg-emerald-50 text-emerald-600 border-emerald-100', category: 'customers', badge: 'NEW' },
-  { href: '/admin/upi-verifications', icon: QrCode,        label: 'UPI Payments',      desc: 'Verify manual screenshots',   color: 'bg-amber-50 text-amber-700 border-amber-100',    category: 'customers' },
+  { href: '/admin/payment-settings',  icon: CreditCard,    label: 'Payment Settings',  desc: 'Razorpay & COD options',      color: 'bg-emerald-50 text-emerald-600 border-emerald-100', category: 'customers', badge: 'NEW' },
   { href: '/admin/leads',             icon: UserPlus,      label: 'Booking Leads',     desc: 'View & follow up leads',      color: 'bg-sky-50 text-sky-600 border-sky-100',          category: 'customers' },
   { href: '/admin/customers',         icon: UserSearch,    label: 'Customer Lookup',   desc: 'Search full history',         color: 'bg-rose-50 text-rose-600 border-rose-100',       category: 'customers' },
   { href: '/admin/users',             icon: Users,         label: 'Users',             desc: 'Manage roles & status',       color: 'bg-slate-50 text-slate-600 border-slate-200',    category: 'customers' },
@@ -29,7 +28,7 @@ const QUICK_ACTIONS: { href: string; icon: any; label: string; desc: string; col
 ];
 
 const ACTION_TABS: { id: ActionCategory; label: string }[] = [
-  { id: 'all',       label: 'All (18)' },
+  { id: 'all',       label: 'All (17)' },
   { id: 'website',   label: 'Website & Content' },
   { id: 'store',     label: 'Store & Services' },
   { id: 'customers', label: 'Customers & Payments' },

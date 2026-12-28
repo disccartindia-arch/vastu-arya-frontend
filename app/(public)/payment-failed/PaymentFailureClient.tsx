@@ -13,13 +13,12 @@ import { motion } from 'framer-motion';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import PaymentTimeline, { PaymentTimelineStep } from '../../../components/payment/PaymentTimeline';
-import UpiPaymentModal from '../../../components/payment/UpiPaymentModal';
-import { XCircle, RefreshCw, MessageCircle, QrCode, Home, Copy } from 'lucide-react';
+import { XCircle, RefreshCw, MessageCircle, Home, Copy } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 // Human-readable messages for known error codes from lib/razorpay.ts
 const REASON_MAP: Record<string, string> = {
-  script_load_failed:    'The payment gateway could not load — this often happens on flaky networks. Please try again or use the UPI QR fallback below.',
+  script_load_failed:    'The payment gateway could not load — this often happens on flaky networks. Please try again.',
   create_order_failed:   'We could not create your payment order. This is a temporary server hiccup — please try again.',
   verification_failed:   'Your payment was received but our server could not verify it automatically. Please contact us on WhatsApp with your reference — we will confirm within minutes.',
   verification_error:    'A verification error occurred. If you were charged, your money is safe; message us on WhatsApp and we will resolve it.',
@@ -43,8 +42,6 @@ function FailedContent() {
   const reason  = decodeReason(rawReason);
   const amount  = parseInt(params.get('amount') || '11', 10) || 11;
   const service = params.get('service') || 'Vastu Consultation';
-  const bookingId = params.get('bookingId') || '';
-  const [upiOpen, setUpiOpen] = useState(false);
 
   const waMsg = encodeURIComponent(
     `🙏 Namaste!\n\nMy payment failed.\nRef: ${ref || '-'}\nService: ${service}\nAmount: ₹${amount}\nReason: ${rawReason || 'unknown'}\n\nPlease help me complete my booking.`
@@ -109,10 +106,6 @@ function FailedContent() {
               style={{ background: 'linear-gradient(135deg,#FF6B00,#FF9933)' }}>
               <RefreshCw size={16} /> Try Payment Again
             </button>
-            <button onClick={() => setUpiOpen(true)} data-testid="upi-fallback-btn"
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl border-2 border-primary text-primary font-bold text-sm">
-              <QrCode size={16} /> Pay ₹{amount} via UPI Instead
-            </button>
             <a href={`https://wa.me/919111036751?text=${waMsg}`} target="_blank" rel="noopener noreferrer" data-testid="whatsapp-help-btn"
               className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-[#25D366] text-white font-semibold text-sm">
               <MessageCircle size={16} /> Get Help on WhatsApp
@@ -128,19 +121,6 @@ function FailedContent() {
           </p>
         </motion.div>
       </div>
-
-      <UpiPaymentModal
-        isOpen={upiOpen}
-        onClose={() => setUpiOpen(false)}
-        amount={amount}
-        itemName={service}
-        itemId={bookingId || ref || 'retry'}
-        itemType={bookingId ? 'consultation' : 'service'}
-        onSuccess={refId => {
-          setUpiOpen(false);
-          toast.success(`Payment submitted! Ref: ${refId}`);
-        }}
-      />
     </main>
   );
 }

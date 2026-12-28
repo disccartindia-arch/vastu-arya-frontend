@@ -22,14 +22,13 @@ import AppointmentPopup from '../../../../components/common/AppointmentPopup';
 import CartDrawer from '../../../../components/common/CartDrawer';
 import WhatsAppButton from '../../../../components/common/WhatsAppButton';
 import PriceDisplay from '../../../../components/common/PriceDisplay';
-import UpiPaymentModal from '../../../../components/payment/UpiPaymentModal';
 import LeadGateModal, { LeadGateContext, LeadData } from '../../../../components/leads/LeadGateModal';
 import { useUIStore } from '../../../../store/uiStore';
 import { servicesAPI } from '../../../../lib/api';
 import api from '../../../../lib/api';
 import { initiateRazorpayPayment } from '../../../../lib/razorpay';
 import { Service } from '../../../../types';
-import { CheckCircle, QrCode, CreditCard } from 'lucide-react';
+import { CheckCircle, CreditCard } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function ServiceDetailPage() {
@@ -38,7 +37,6 @@ export default function ServiceDetailPage() {
   const [service, setService] = useState<Service | null>(null);
   const [loading, setLoading] = useState(true);
   const [paying,  setPaying]  = useState(false);
-  const [upiOpen, setUpiOpen] = useState(false);
 
   const [leadGateOpen, setLeadGateOpen] = useState(false);
   // CHANGED: was `leadId: string | null`. Now the full lead object.
@@ -116,21 +114,14 @@ export default function ServiceDetailPage() {
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">{title}</h1>
             <PriceDisplay original={service.originalPrice} offer={service.offerPrice} size="lg" />
 
-            <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+            <div className="flex justify-center mt-6">
               <button
                 onClick={handleRazorpay}
                 disabled={paying}
                 className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold text-base transition-all shadow-orange disabled:opacity-60"
               >
                 <CreditCard size={18} />
-                {paying ? '⏳ Processing...' : `Pay via Card / UPI @ ₹${service.offerPrice}`}
-              </button>
-              <button
-                onClick={() => setUpiOpen(true)}
-                className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white px-8 py-4 rounded-2xl font-bold text-base transition-all"
-              >
-                <QrCode size={18} />
-                Pay via UPI QR
+                {paying ? '⏳ Processing...' : `Book & Pay @ ₹${service.offerPrice}`}
               </button>
             </div>
           </div>
@@ -163,19 +154,13 @@ export default function ServiceDetailPage() {
         <section className="py-16 bg-saffron-gradient text-center">
           <h2 className="font-display text-3xl font-bold text-white mb-4">{title}</h2>
           <PriceDisplay original={service.originalPrice} offer={service.offerPrice} size="lg" />
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mt-4">
+          <div className="flex justify-center mt-4">
             <button
               onClick={handleRazorpay}
               disabled={paying}
               className="bg-white text-primary hover:bg-cream px-10 py-4 rounded-2xl font-bold text-lg transition-all shadow-lg disabled:opacity-60"
             >
               {paying ? '⏳ Processing...' : `Book Now @ ₹${service.offerPrice}`}
-            </button>
-            <button
-              onClick={() => setUpiOpen(true)}
-              className="bg-white/20 border-2 border-white text-white px-8 py-4 rounded-2xl font-bold text-base hover:bg-white/30 transition-all flex items-center justify-center gap-2"
-            >
-              <QrCode size={18} /> Pay via UPI QR
             </button>
           </div>
         </section>
@@ -190,19 +175,6 @@ export default function ServiceDetailPage() {
         context={leadContext}
         onClose={() => setLeadGateOpen(false)}
         onSubmitted={handleLeadSubmitted}
-      />
-
-      <UpiPaymentModal
-        isOpen={upiOpen}
-        onClose={() => setUpiOpen(false)}
-        amount={service.offerPrice}
-        itemName={service.title.en}
-        itemId={service._id}
-        itemType="service"
-        onSuccess={refId => {
-          setUpiOpen(false);
-          toast.success(`Payment submitted! Ref: ${refId}`);
-        }}
       />
     </>
   );

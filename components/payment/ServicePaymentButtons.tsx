@@ -30,11 +30,9 @@
  */
 
 import React from "react";
-import UpiPaymentModal from "./UpiPaymentModal";
-import { useUpiPayment } from "@/hooks/useUpiPayment";
 import { useRequireLogin } from "@/hooks/useRequireLogin";
 import { formatAmount } from "@/config/payment.config";
-import { QrCode, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 interface ServicePaymentButtonsProps {
   amount: number;          // ₹ rupees
@@ -48,14 +46,9 @@ interface ServicePaymentButtonsProps {
 
 export default function ServicePaymentButtons({
   amount,
-  serviceName,
-  serviceId,
-  bookingId,
-  onUpiSubmitted,
   onRazorpayClick,
   className = "",
 }: ServicePaymentButtonsProps) {
-  const { openUpiModal, upiModalProps } = useUpiPayment();
   const requireLogin = useRequireLogin();
 
   const handleRazorpayClick = () => {
@@ -63,39 +56,17 @@ export default function ServicePaymentButtons({
     onRazorpayClick?.();
   };
 
-  const handleUpiClick = () => {
-    if (!requireLogin()) return;
-    openUpiModal({
-      amount,
-      itemName: serviceName,
-      itemId: serviceId,
-      itemType: bookingId ? "consultation" : "service",
-      bookingId,
-      onPaymentSubmitted: onUpiSubmitted,
-    });
-  };
-
   return (
-    <>
-      <div className={`grid grid-cols-2 gap-2 ${className}`}>
-        <button
-          onClick={handleRazorpayClick}
-          className="py-2.5 rounded-xl text-white font-semibold text-xs"
-          style={{ background: "linear-gradient(135deg,#FF6B00,#FF9933)" }}
-        >
-          <span className="flex items-center justify-center gap-1.5">
-            <ShieldCheck size={14} /> Pay {formatAmount(amount)}
-          </span>
-        </button>
-        <button
-          onClick={handleUpiClick}
-          className="py-2.5 rounded-xl border border-primary text-primary font-semibold text-xs flex items-center justify-center gap-1.5"
-        >
-          <QrCode size={14} /> Pay via UPI
-        </button>
-      </div>
-
-      <UpiPaymentModal {...upiModalProps} />
-    </>
+    <div className={className}>
+      <button
+        onClick={handleRazorpayClick}
+        className="w-full py-2.5 rounded-xl text-white font-semibold text-xs"
+        style={{ background: "linear-gradient(135deg,#FF6B00,#FF9933)" }}
+      >
+        <span className="flex items-center justify-center gap-1.5">
+          <ShieldCheck size={14} /> Pay {formatAmount(amount)}
+        </span>
+      </button>
+    </div>
   );
 }

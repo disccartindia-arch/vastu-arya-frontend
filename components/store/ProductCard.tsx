@@ -20,18 +20,17 @@
  * Existing "Add to Cart" behavior, stock-check logic, discount badge,
  * memoization, and image rendering are unchanged.
  */
-import { memo, useState } from 'react';
+import { memo } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingCart, Star, Zap, QrCode } from 'lucide-react';
+import { ShoppingCart, Star, Zap } from 'lucide-react';
 import { Product } from '../../types';
 import { useUIStore } from '../../store/uiStore';
 import { useCartStore } from '../../store/cartStore';
 import { formatPrice, calculateDiscount } from '../../lib/utils';
 import { optimizeImageUrl } from '../../lib/imageOptimize';
-import UpiPaymentModal from '../payment/UpiPaymentModal';
 
 interface Props { product: Product; }
 
@@ -39,7 +38,6 @@ function ProductCardInner({ product }: Props) {
   const { lang } = useUIStore();
   const addItem = useCartStore(s => s.addItem);
   const router = useRouter();
-  const [upiOpen, setUpiOpen] = useState(false);
 
   const discount = calculateDiscount(product.price, product.offerPrice);
   const name = lang === 'hi' && product.name.hi ? product.name.hi : product.name.en;
@@ -58,13 +56,6 @@ function ProductCardInner({ product }: Props) {
     if (!inStock) return;
     addItem(product, 1);
     router.push('/checkout');
-  };
-
-  const handleUpiClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (!inStock) return;
-    setUpiOpen(true);
   };
 
   return (
@@ -137,7 +128,7 @@ function ProductCardInner({ product }: Props) {
           </div>
 
           {/* Primary row: Buy Now + Add to Cart */}
-          <div className="grid grid-cols-2 gap-2 mb-2">
+          <div className="grid grid-cols-2 gap-2">
             <button
               onClick={handleBuyNow}
               disabled={!inStock}
@@ -157,34 +148,8 @@ function ProductCardInner({ product }: Props) {
                 : (lang === 'en' ? 'Out of Stock' : 'स्टॉक नहीं')}
             </button>
           </div>
-
-          {/* UPI fallback row */}
-          <button
-            onClick={handleUpiClick}
-            disabled={!inStock}
-            className="w-full flex items-center justify-center gap-1.5 border border-orange-300 text-orange-700 py-2 rounded-xl text-xs font-semibold hover:bg-orange-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <QrCode size={13} />
-            {lang === 'en' ? 'Pay via UPI' : 'UPI से भुगतान करें'}
-          </button>
         </div>
       </motion.div>
-
-      <UpiPaymentModal
-        isOpen={upiOpen}
-        onClose={() => setUpiOpen(false)}
-        amount={product.offerPrice}
-        itemName={name}
-        itemId={product._id}
-        itemType="product"
-        requiresAddress
-        onSuccess={refId => {
-          setUpiOpen(false);
-          import('react-hot-toast').then(({ default: toast }) => {
-            toast.success(`Order submitted! Ref: ${refId}`);
-          });
-        }}
-      />
     </>
   );
 }

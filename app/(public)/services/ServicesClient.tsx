@@ -33,23 +33,18 @@ import WhatsAppButton from '../../../components/common/WhatsAppButton';
 import VastuAIGuide from '../../../components/common/VastuAIGuide';
 import PriceDisplay from '../../../components/common/PriceDisplay';
 import ServiceIcon from '../../../components/services/ServiceIcon';
-import UpiPaymentModal from '../../../components/payment/UpiPaymentModal';
 import { useUIStore } from '../../../store/uiStore';
 import { servicesAPI } from '../../../lib/api';
 import { Service } from '../../../types';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Search, QrCode } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 export default function ServicesPage() {
   const { lang, setShowAppointmentPopup } = useUIStore();
   const [services, setServices] = useState<Service[]>([]);
   const [search,   setSearch]   = useState('');
   const [loading,  setLoading]  = useState(true);
-
-  // UPI modal state
-  const [upiOpen,    setUpiOpen]    = useState(false);
-  const [upiService, setUpiService] = useState<Service | null>(null);
 
   useEffect(() => {
     servicesAPI.getAll({ isActive: true }).then(r => setServices(r.data.data || [])).finally(() => setLoading(false));
@@ -59,11 +54,6 @@ export default function ServicesPage() {
     const q = search.toLowerCase();
     return s.title.en.toLowerCase().includes(q) || (s.title.hi?.toLowerCase().includes(q) || false);
   });
-
-  const openUpi = (service: Service) => {
-    setUpiService(service);
-    setUpiOpen(true);
-  };
 
   return (
     <>
@@ -119,41 +109,19 @@ export default function ServicesPage() {
                     <PriceDisplay original={s.originalPrice} offer={s.offerPrice} size="sm" />
                     <div className="flex gap-2 mt-4">
                       {s.slug === 'book-appointment' ? (
-                        <>
-                          {/* FIXED: was the ONLY button on this card — no UPI option.
-                              Now matches every other card: primary action + UPI button. */}
-                          <button
-                            onClick={() => setShowAppointmentPopup(true)}
-                            className="flex-1 bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl text-sm font-semibold transition-all"
-                          >
-                            {lang === 'en' ? 'Book @ ₹11' : '₹11 में बुक करें'}
-                          </button>
-                          <button
-                            onClick={() => openUpi(s)}
-                            className="flex items-center gap-1.5 px-3 py-2.5 border-2 border-orange-400 text-orange-700 rounded-xl text-xs font-semibold hover:bg-orange-50 transition-all"
-                            title="Pay via UPI"
-                          >
-                            <QrCode size={14} />
-                            UPI
-                          </button>
-                        </>
+                        <button
+                          onClick={() => setShowAppointmentPopup(true)}
+                          className="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl text-sm font-semibold transition-all"
+                        >
+                          {lang === 'en' ? 'Book @ ₹11' : '₹11 में बुक करें'}
+                        </button>
                       ) : (
-                        <>
-                          <Link
-                            href={`/services/${s.slug}`}
-                            className="flex-1 bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl text-sm font-semibold text-center transition-all"
-                          >
-                            {lang === 'en' ? 'View Details' : 'विवरण देखें'}
-                          </Link>
-                          <button
-                            onClick={() => openUpi(s)}
-                            className="flex items-center gap-1.5 px-3 py-2.5 border-2 border-orange-400 text-orange-700 rounded-xl text-xs font-semibold hover:bg-orange-50 transition-all"
-                            title="Pay via UPI"
-                          >
-                            <QrCode size={14} />
-                            UPI
-                          </button>
-                        </>
+                        <Link
+                          href={`/services/${s.slug}`}
+                          className="w-full bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl text-sm font-semibold text-center transition-all"
+                        >
+                          {lang === 'en' ? 'View Details' : 'विवरण देखें'}
+                        </Link>
                       )}
                     </div>
                   </motion.div>
@@ -174,24 +142,6 @@ export default function ServicesPage() {
       <CartDrawer />
       <WhatsAppButton />
       <VastuAIGuide />
-
-      {/* UPI Payment Modal */}
-      {upiService && (
-        <UpiPaymentModal
-          isOpen={upiOpen}
-          onClose={() => setUpiOpen(false)}
-          amount={upiService.offerPrice}
-          itemName={upiService.title.en}
-          itemId={upiService._id}
-          itemType="service"
-          onSuccess={refId => {
-            setUpiOpen(false);
-            import('react-hot-toast').then(({ default: toast }) => {
-              toast.success(`Payment submitted! Ref: ${refId}`);
-            });
-          }}
-        />
-      )}
     </>
   );
 }

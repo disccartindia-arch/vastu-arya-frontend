@@ -8,7 +8,7 @@ import { Save, Globe, Users, CreditCard, Sparkles, ArrowRight } from 'lucide-rea
 const SHORTCUTS = [
   { href: '/admin/website-editor',   icon: Globe,      label: 'Website Editor',   desc: 'Hero, stats, contact & FX' },
   { href: '/admin/about',            icon: Users,      label: 'About Page',       desc: 'Doctor bio, credentials & stats' },
-  { href: '/admin/payment-settings', icon: CreditCard, label: 'Payment Settings', desc: 'UPI IDs, Razorpay & COD' },
+  { href: '/admin/payment-settings', icon: CreditCard, label: 'Payment Settings', desc: 'Razorpay & COD options' },
   { href: '/admin/ai-settings',      icon: Sparkles,   label: 'AI Vastu Guide',   desc: 'Prompt, CTA & suggestions' },
 ];
 

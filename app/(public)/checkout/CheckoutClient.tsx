@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import WhatsAppButton from '../../../components/common/WhatsAppButton';
-import UpiPaymentModal from '../../../components/payment/UpiPaymentModal';
 import PaymentProgress, { PaymentStage } from '../../../components/payment/PaymentProgress';
 import { useCartStore } from '../../../store/cartStore';
 import { useUIStore } from '../../../store/uiStore';
@@ -13,7 +12,7 @@ import { useRequireLogin } from '../../../hooks/useRequireLogin';
 import { initiateRazorpayPayment } from '../../../lib/razorpay';
 import { formatPrice } from '../../../lib/utils';
 import toast from 'react-hot-toast';
-import { Shield, Truck, RefreshCw, QrCode } from 'lucide-react';
+import { Shield, Truck, RefreshCw } from 'lucide-react';
 
 interface FormState { name: string; email: string; phone: string; address: string; city: string; pincode: string; }
 const EMPTY_FORM: FormState = { name: '', email: '', phone: '', address: '', city: '', pincode: '' };
@@ -39,7 +38,6 @@ export default function CheckoutPage() {
   const { items, totalPrice, clearCart } = useCartStore();
   const [form, setForm]     = useState<FormState>(EMPTY_FORM);
   const [stage, setStage]   = useState<PaymentStage>('idle');
-  const [upiOpen, setUpiOpen] = useState(false);
   const requireLogin = useRequireLogin();
 
   const loading = stage !== 'idle' && stage !== 'failed' && stage !== 'done';
@@ -90,15 +88,9 @@ export default function CheckoutPage() {
       },
       onFailure: (reason) => {
         setStage('failed');
-        if (reason && AUTO_FALLBACK_REASONS.has(reason)) {
-          // Razorpay is unusable — auto-open UPI fallback.
-          toast('Payment gateway unavailable — showing UPI QR fallback.', { icon: 'ℹ️' });
-          setUpiOpen(true);
-        } else if (reason === 'user_dismissed') {
-          // User closed the popup themselves — just quietly reset.
+        if (reason === 'user_dismissed') {
           setStage('idle');
         } else {
-          // Other failures — go to the enhanced /payment-failed screen.
           const q = new URLSearchParams({
             amount: String(totalPrice()),
             service: 'Vastu Store Order',
@@ -195,31 +187,11 @@ export default function CheckoutPage() {
                 ) : (<>🔒 Pay {formatPrice(totalPrice())}</>)}
               </button>
 
-              <button onClick={() => { if (requireLogin()) setUpiOpen(true); }} disabled={loading} data-testid="pay-upi-btn"
-                className="mt-3 w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-orange-200 text-primary font-semibold text-sm disabled:opacity-60">
-                <QrCode size={14} /> Pay via UPI QR
-              </button>
-
-              <p className="text-center text-xs text-text-light mt-3">Secured by Razorpay · UPI · Cards · NetBanking</p>
+              <p className="text-center text-xs text-text-light mt-3">Secured by Razorpay · Cards · NetBanking</p>
             </div>
           </div>
         </div>
       </main>
-
-      <UpiPaymentModal
-        isOpen={upiOpen}
-        onClose={() => setUpiOpen(false)}
-        amount={totalPrice()}
-        itemName="Vastu Store Order"
-        itemId="cart"
-        itemType="product"
-        requiresAddress
-        onSuccess={refId => {
-          setUpiOpen(false);
-          clearCart();
-          toast.success(`Payment submitted! Ref: ${refId}`);
-        }}
-      />
 
       <Footer />
       <WhatsAppButton />

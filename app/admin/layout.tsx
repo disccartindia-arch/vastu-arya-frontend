@@ -54,7 +54,6 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Customers & Payments',
     items: [
       { href: '/admin/leads',             label: 'Booking Leads',    icon: UserPlus },
-      { href: '/admin/upi-verifications', label: 'UPI Payments',     icon: QrCode },
       { href: '/admin/payment-settings',  label: 'Payment Settings', icon: CreditCard, badge: 'NEW' },
       { href: '/admin/customers',         label: 'Customer Lookup',  icon: UserSearch },
       { href: '/admin/users',             label: 'Users',            icon: Users },

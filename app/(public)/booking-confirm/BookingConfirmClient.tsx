@@ -5,9 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import WhatsAppButton from '../../../components/common/WhatsAppButton';
-import UpiPaymentModal from '../../../components/payment/UpiPaymentModal';
 import { motion } from 'framer-motion';
-import { MessageCircle, Smartphone, Shield, CheckCircle, Copy, QrCode } from 'lucide-react';
+import { MessageCircle, CheckCircle, Copy } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 
@@ -19,7 +18,6 @@ function BookingContent() {
   const amountStr  = params.get('amount') || '11';
   const [bookingRef] = useState(() => refParam || `VA${Date.now().toString().slice(-8).toUpperCase()}`);
   const [copied, setCopied]   = useState(false);
-  const [upiOpen, setUpiOpen] = useState(false);
   const isConfirmed = !!refParam;
 
   const waMsg = `🙏 Namaste Dr. PPS Tomar!\n\nI want to confirm my Vastu consultation booking.\n\nName: ${name}\nPhone: ${phone}\nRef: ${bookingRef}`;
@@ -76,7 +74,7 @@ function BookingContent() {
 
           {/* WhatsApp */}
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-4 w-full p-4 rounded-xl mb-3 transition-all"
+            className="flex items-center gap-4 w-full p-4 rounded-xl transition-all"
             style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)', color: 'white' }}>
             <div className="w-11 h-11 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0"><MessageCircle size={22} /></div>
             <div className="flex-1 text-left">
@@ -85,24 +83,6 @@ function BookingContent() {
             </div>
             <span className="text-xs bg-white/25 px-2.5 py-1 rounded-full font-bold flex-shrink-0">RECOMMENDED</span>
           </a>
-
-          {/* UPI QR payment */}
-          <div className="flex items-start gap-4 p-4 rounded-xl mb-3" style={{ background: '#FFF8EE', border: '1px solid rgba(255,107,0,0.2)' }}>
-            <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,107,0,0.1)' }}>
-              <Smartphone size={20} style={{ color: '#FF6B00' }} />
-            </div>
-            <div className="flex-1">
-              <p className="font-bold text-sm mb-0.5" style={{ color: '#1A0A00' }}>Pay ₹{amount} via UPI</p>
-              <p className="text-xs text-gray-500 mb-2">Scan the QR code or open your favourite UPI app.</p>
-              <button
-                onClick={() => setUpiOpen(true)}
-                data-testid="open-upi-btn"
-                className="mt-1 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:opacity-90"
-              >
-                <QrCode size={12} /> Open UPI QR Payment
-              </button>
-            </div>
-          </div>
         </motion.div>
 
         <div className="text-center mt-6">
@@ -111,20 +91,6 @@ function BookingContent() {
           </Link>
         </div>
       </div>
-
-      {/* UPI Modal */}
-      <UpiPaymentModal
-        isOpen={upiOpen}
-        onClose={() => setUpiOpen(false)}
-        amount={amount}
-        itemName="Vastu Consultation"
-        itemId={bookingRef}
-        itemType="consultation"
-        onSuccess={refId => {
-          setUpiOpen(false);
-          toast.success(`Payment submitted! Ref: ${refId}`);
-        }}
-      />
     </div>
   );
 }

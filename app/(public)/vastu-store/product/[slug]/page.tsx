@@ -32,15 +32,13 @@ import CartDrawer from '../../../../../components/common/CartDrawer';
 import WhatsAppButton from '../../../../../components/common/WhatsAppButton';
 import ProductCard from '../../../../../components/store/ProductCard';
 import PriceDisplay from '../../../../../components/common/PriceDisplay';
-import UpiPaymentModal from '../../../../../components/payment/UpiPaymentModal';
 import { useUIStore } from '../../../../../store/uiStore';
 import { useCartStore } from '../../../../../store/cartStore';
 import { productsAPI } from '../../../../../lib/api';
 import { optimizeImageUrl } from '../../../../../lib/imageOptimize';
 import { Product } from '../../../../../types';
-import { ShoppingCart, CheckCircle, Star, MessageCircle, QrCode } from 'lucide-react';
+import { ShoppingCart, CheckCircle, Star, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
-import toast from 'react-hot-toast';
 
 const STATIC_REVIEWS = [
   { name: 'Priya S.', city: 'Mumbai',    rating: 5, text: 'Amazing product! The energy in my home has completely transformed.',           date: '2 days ago' },
@@ -66,7 +64,6 @@ export default function ProductDetailPage() {
   const [activeImg, setActiveImg] = useState(0);
   const [loading,  setLoading]  = useState(true);
   const [added,    setAdded]    = useState(false);
-  const [upiOpen,  setUpiOpen]  = useState(false);
 
   useEffect(() => {
     if (slug) {
@@ -201,16 +198,6 @@ export default function ProductDetailPage() {
                     <MessageCircle size={18} /> Ask
                   </a>
                 </div>
-                {/* UPI direct pay */}
-                {product.stock > 0 && (
-                  <button
-                    onClick={() => setUpiOpen(true)}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-orange-400 text-orange-700 font-bold text-sm hover:bg-orange-50 transition-all"
-                  >
-                    <QrCode size={16} />
-                    Pay via UPI QR — ₹{product.offerPrice.toLocaleString('en-IN')}
-                  </button>
-                )}
               </div>
             </div>
           </div>
@@ -229,20 +216,6 @@ export default function ProductDetailPage() {
       <Footer />
       <CartDrawer />
       <WhatsAppButton />
-
-      <UpiPaymentModal
-        isOpen={upiOpen}
-        onClose={() => setUpiOpen(false)}
-        amount={product.offerPrice}
-        itemName={product.name.en}
-        itemId={product._id}
-        itemType="product"
-        requiresAddress={true}
-        onSuccess={refId => {
-          setUpiOpen(false);
-          toast.success(`Order submitted! Ref: ${refId}`);
-        }}
-      />
     </>
   );
 }
